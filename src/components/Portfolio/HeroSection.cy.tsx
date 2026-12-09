@@ -1,9 +1,5 @@
 import HeroSection from './HeroSection';
-import {
-  CONTACT_EMAIL,
-  GITHUB_URL,
-  LINKEDIN_URL,
-} from '../../../data/portfolio';
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from '@data/portfolio';
 
 describe('<HeroSection />', () => {
   it('renders headline, metrics, portrait metadata, and external links', () => {
@@ -47,7 +43,7 @@ describe('<HeroSection />', () => {
 
     cy.get('nav[aria-label="Section navigation"]').should('be.visible');
     cy.get('nav[aria-label="Section navigation"] a')
-      .should('have.length', 5)
+      .should('have.length', 6)
       .each(($link) => {
         const element = $link[0];
         expect(element.scrollWidth).to.be.at.most(element.clientWidth);

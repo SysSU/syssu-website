@@ -1,11 +1,18 @@
 import Head from 'next/head';
-import '../globals.css';
+import '@/globals.css';
 import type { AppProps } from 'next/app';
-import DefaultLayout from '../components/layouts/default';
+import type { SiteSettings } from '@data/portfolio';
+import DefaultLayout from '@/components/layouts/default';
+
+interface PagePropsWithSiteSettings {
+  readonly siteSettings?: SiteSettings;
+}
 
 export default function App({ Component, pageProps }: AppProps) {
+  const { siteSettings } = pageProps as PagePropsWithSiteSettings;
+
   return (
-    <DefaultLayout>
+    <DefaultLayout siteSettings={siteSettings}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>
