@@ -5,7 +5,6 @@ import prettierConfig from 'eslint-config-prettier';
 import cssPlugin from 'eslint-plugin-css';
 import cypressPlugin from 'eslint-plugin-cypress';
 import jsxA11yPlugin from 'eslint-plugin-jsx-a11y';
-import * as mdxPlugin from 'eslint-plugin-mdx';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import securityPlugin from 'eslint-plugin-security';
@@ -16,11 +15,7 @@ import tseslint from 'typescript-eslint';
 const tsFiles = ['**/*.ts', '**/*.tsx'];
 const jsFiles = ['**/*.js', '**/*.jsx', '**/*.mjs', '**/*.cjs'];
 const codeFiles = [...tsFiles, ...jsFiles];
-const reactFiles = [
-  'src/**/*.{js,jsx,ts,tsx}',
-  'mdx-components.tsx',
-  'cypress/**/*.{jsx,tsx}',
-];
+const reactFiles = ['src/**/*.{js,jsx,ts,tsx}', 'cypress/**/*.{jsx,tsx}'];
 const cypressFiles = [
   'src/**/*.cy.ts',
   'src/**/*.cy.tsx',
@@ -339,12 +334,6 @@ export default defineConfig(
     rules: {
       '@typescript-eslint/no-namespace': ['error', { allowDeclarations: true }],
     },
-  },
-
-  // MDX content files
-  {
-    ...mdxPlugin.flat,
-    files: ['**/*.mdx'],
   },
 
   // Disable ESLint formatting rules that conflict with Prettier (must be last)

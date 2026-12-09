@@ -13,7 +13,7 @@ Everything is structured on crisp hairline-ruled grids with high-contrast starli
 
 The palette pairs deep-space obsidian grounds with cool telemetry slate borders, crisp starlight ink, electric cosmic violet (`#7C3AED`) for primary brand actions, and Matrix phosphor emerald (`#00E599`) for active telemetry, section indices, and high-visibility CTAs.
 
-- **Surface & Telemetry Containers:** Deep-space obsidian (`#0A0D18`) forms the page ground, stepping to `#101424` (`surface-container-low`), `#14192C` (`surface-container`), and `#1C223B` (`surface-container-high`) for cards, studio plates, and interactive panels.
+- **Surface & Telemetry Containers:** Deep-space obsidian (`#0A0D18`) forms the page ground, stepping to `#060810` (`surface-container-lowest`) for telemetry header/footer bands and alternating sections, and `#101424` (`surface-container-low`), `#14192C` (`surface-container`), and `#1C223B` (`surface-container-high`) for cards, studio plates, and interactive panels.
 - **Primary (Cosmic Violet):** Electric violet `#7C3AED` with crisp white `#FFFFFF` (`on-primary`) for primary navigation actions and active filter tabs.
 - **Accent (Matrix Emerald):** Phosphor emerald `#00E599` with deep obsidian `#041F12` (`on-accent`) for section indices, active status indicators, and primary hero CTAs.
 - **Hairline Rules:** `#242C4A` (`outline-variant`) divides table rows, cards, and sections; `#3E4970` (`outline`) anchors table headers and active container frames.
@@ -29,6 +29,7 @@ colors:
   accent-container: '#003822'
   on-accent-container: '#70FFBA'
   surface: '#0A0D18'
+  surface-container-lowest: '#060810'
   surface-container-low: '#101424'
   surface-container: '#14192C'
   surface-container-high: '#1C223B'
@@ -44,69 +45,69 @@ colors:
 
 ## Typography
 
-A disciplined two-family pairing balances futuristic geometric authority with technical precision. **Space Grotesk** in medium (`500`) weight sets display statements and section headings with tight negative tracking. **Geist Mono** in regular (`400`) and medium (`500`) weights carries body copy, numbered index labels, uppercase metadata, table values, and button labels.
+A disciplined three-family pairing balances futuristic geometric authority, clean long-form readability, and technical precision. **Space Grotesk** in medium (`500`) weight sets display statements and section headings with tight negative tracking. **Inter** (`400` / `500`) carries body copy and project/role descriptions. **Geist Mono** in regular (`400`) and medium (`500`) weights carries numbered index labels, uppercase metadata, table headers, and button labels.
 
 ```yaml
 typography:
   display-lg:
     fontFamily: 'Space Grotesk'
-    fontSize: 52px
+    fontSize: 56px
     fontWeight: 500
-    lineHeight: 56px
-    letterSpacing: -1.2px
+    lineHeight: 1.08
+    letterSpacing: -0.025em
   display-lg-mobile:
     fontFamily: 'Space Grotesk'
-    fontSize: 34px
+    fontSize: 38px
     fontWeight: 500
-    lineHeight: 38px
-    letterSpacing: -0.6px
+    lineHeight: 1.1
+    letterSpacing: -0.02em
   headline-lg:
     fontFamily: 'Space Grotesk'
-    fontSize: 34px
+    fontSize: 32px
     fontWeight: 500
-    lineHeight: 40px
-    letterSpacing: -0.6px
+    lineHeight: 1.18
+    letterSpacing: -0.015em
   headline-lg-mobile:
     fontFamily: 'Space Grotesk'
     fontSize: 26px
     fontWeight: 500
-    lineHeight: 31px
-    letterSpacing: -0.4px
+    lineHeight: 1.2
+    letterSpacing: -0.01em
   headline-md:
     fontFamily: 'Space Grotesk'
     fontSize: 24px
     fontWeight: 500
-    lineHeight: 30px
-    letterSpacing: -0.3px
+    lineHeight: 1.25
+    letterSpacing: -0.0125em
   title-md:
     fontFamily: 'Space Grotesk'
-    fontSize: 16px
+    fontSize: 17px
     fontWeight: 500
-    lineHeight: 24px
+    lineHeight: 1.35
     letterSpacing: 0px
   body-md:
-    fontFamily: 'Geist Mono'
-    fontSize: 13px
+    fontFamily: 'Inter'
+    fontSize: 15px
     fontWeight: 400
-    lineHeight: 21px
+    lineHeight: 1.6
     letterSpacing: 0px
   label-lg:
     fontFamily: 'Geist Mono'
     fontSize: 12px
     fontWeight: 500
-    lineHeight: 16px
-    letterSpacing: 0.8px
+    lineHeight: 1.2
+    letterSpacing: 0.08em
   label-sm:
     fontFamily: 'Geist Mono'
     fontSize: 11px
-    fontWeight: 400
-    lineHeight: 15px
-    letterSpacing: 0.9px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: 0.09em
 ```
 
 ## Layout & Spacing
 
-Desktop layouts (`1280px`) anchor to a 12-column grid within a `1200px` max-width container and generous `32px` outer margins. Below the top telemetry bar, a 5:7 hero split pairs Seldon's framed portrait with his headline, bio, key metrics, and actions, followed by Capabilities, Selected Projects (2-column grid), Career History, and AI-Assisted Testing Approach + Contact. On mobile (`390px`), multi-column splits collapse cleanly into a single column with `20px` page margins.
+Desktop layouts (`1280px`) anchor to a 12-column grid within a `1200px` max-width container and generous `40px` outer margins. Below the top telemetry bar, a 5:7 hero split pairs Seldon's framed portrait with his headline, bio, key metrics, and actions, followed by Capabilities, Selected Projects (2-column grid), Career History, and AI-Assisted Testing Approach + Contact. On mobile (`390px`), multi-column splits collapse cleanly into a single column with `20px` page margins.
 
 ```yaml
 spacing:
@@ -114,10 +115,10 @@ spacing:
   sm: 8px
   md: 16px
   lg: 24px
-  xl: 32px
-  2xl: 48px
+  xl: 40px
+  2xl: 64px
   3xl: 64px
-  page-margin: 32px
+  page-margin: 40px
   page-margin-mobile: 20px
 ```
 
@@ -146,9 +147,9 @@ Interactive feedback on navigation links, filter tabs, project cards, and button
 ```yaml
 motion:
   state-change:
-    duration: 120ms
+    duration: 160ms
     delay: 0ms
-    timingFunction: ease-out
+    timingFunction: cubic-bezier(0.2, 0.8, 0.2, 1)
   focus-ring:
     duration: 120ms
     delay: 0ms

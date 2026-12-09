@@ -1,13 +1,17 @@
-import ProfileImage from '../components/ProfilePage/ProfileImage';
-import SocialLinks from '../components/ProfilePage/SocialLinks';
-import ProfileDetails from '../components/ProfilePage/Details';
+import ApproachContactSection from '../components/Portfolio/ApproachContactSection';
+import CapabilitiesSection from '../components/Portfolio/CapabilitiesSection';
+import ExperienceSection from '../components/Portfolio/ExperienceSection';
+import HeroSection from '../components/Portfolio/HeroSection';
+import ProjectsSection from '../components/Portfolio/ProjectsSection';
 
 export default function Home() {
   return (
-    <div className="pb-2">
-      <ProfileImage />
-      <ProfileDetails />
-      <SocialLinks />
-    </div>
+    <>
+      <HeroSection />
+      <CapabilitiesSection />
+      <ProjectsSection />
+      <ExperienceSection />
+      <ApproachContactSection />
+    </>
   );
 }

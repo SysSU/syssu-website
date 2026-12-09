@@ -2,41 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+  .text-pretty {
+    text-wrap: pretty;
   }
 }
 
-body {
-  color: theme(colors.default);
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
 }
 
-strong {
-  color: theme(colors.slate[300]);
+.cosmic-grid-bg {
+  background-image: radial-gradient(
+      ellipse 70% 55% at 65% 0%,
+      rgba(124, 58, 237, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 15% 15%,
+      rgba(0, 229, 153, 0.08),
+      transparent 65%
+    ),
+    linear-gradient(to right, rgba(62, 73, 112, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(62, 73, 112, 0.14) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    40px 40px,
+    40px 40px;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  color: theme(colors.cyan[200]);
-}
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0a0d18 !important;
+    print-color-adjust: economy;
+    -webkit-print-color-adjust: economy;
+  }
 
-a {
-  color: theme(colors.linkPrimary);
+  .cosmic-grid-bg {
+    background-image: none !important;
+  }
+
+  [class*='bg-surface'] {
+    background-color: #ffffff !important;
+  }
+
+  [class*='text-on-surface'] {
+    color: #0a0d18 !important;
+  }
+
+  [class*='text-on-surface-variant'] {
+    color: #334155 !important;
+  }
+
+  .text-accent {
+    color: #047857 !important;
+  }
+
+  [class*='border-outline'] {
+    border-color: #cbd5e1 !important;
+  }
+
+  article,
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
