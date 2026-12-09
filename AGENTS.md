@@ -6,7 +6,7 @@
 
 - Default branch: `master`.
 - Architecture: Next.js 13 (Pages Router), React 18, TypeScript (`strict: true`), Tailwind CSS 3, MDX content, Cypress component tests, Prettier, and Yarn 1 (`yarn.lock`).
-- Preserve the existing separation between pages (`src/pages/`), API routes (`src/pages/api/`), components (`src/components/`), utilities (`src/utils/`), and content/data (`data/`).
+- Preserve the existing separation between pages (`src/pages/`), API routes (`src/pages/api/`), components (`src/components/`), utilities (`src/utils/`), content/data (`data/`), and design system documentation (`Documentation/design-system/`).
 
 ## Engineering Standards
 
@@ -15,6 +15,40 @@
 - **Avoid unnecessary abstractions**: Keep implementations straightforward and cohesive. Do not extract artificial helpers or over-engineer patterns to chase metrics.
 - **Fix root causes**: Address underlying typing, validation, accessibility, or logic issues directly rather than masking symptoms.
 - **Validate before reporting completion**: Run the relevant project commands (`yarn lint`, `yarn typecheck`, `yarn format:check`, `yarn test`, `yarn build`) and report any failing or unexecuted checks transparently.
+
+## Design System (`Syssu Telemetry`) — Required UI Guidance
+
+When creating or modifying UI, layout, styling, components, or visual content in this repository, follow the **Syssu Telemetry** design system stored in `Documentation/design-system/` (imported from [Google Stitch project `3676432827998856143`](https://stitch.google.com/projects/3676432827998856143)).
+
+### Canonical Files (Read Before Making UI Changes)
+
+1. **`Documentation/design-system/DESIGN.md`** — Primary source of truth for palette, typography (desktop & mobile), spacing, layout, elevation, corner radii, motion, and voice/content rules.
+2. **`Documentation/design-system/tokens.json`** — Machine-readable design tokens (`tokens.colors`, `tokens.fontRoles`, `tokens.typography`, `tokens.spacing`, `tokens.radius`, `tokens.motion`) and brand identity metadata normalized 1:1 with `DESIGN.md`. If any discrepancy ever arises, `DESIGN.md` is authoritative.
+3. **`Documentation/design-system/components/`** — Reference HTML/Tailwind sticker sheets (`button.html`, `table.html`, `tabs.html`, `typography.html`) with `<!-- COMPONENT: name -->` markers. Read the relevant sticker sheet before creating or modifying matching UI primitives.
+4. **`Documentation/design-system/README.md`** — Provenance, Tailwind/font setup prerequisites, and local post-export fixes.
+
+### Core Design Rules
+
+- **Dark-mode space-obsidian surfaces:** Use `#0A0D18` (`surface`) as the page ground and tonal container steps `#101424` (`surface-container-low`), `#14192C` (`surface-container`), and `#1C223B` (`surface-container-high`). Use `#E8ECFF` (`on-surface`) for primary text and `#9CA6C9` (`on-surface-variant`) for secondary text.
+- **Brand & telemetry accents:**
+  - **Primary (Cosmic Violet):** `#7C3AED` (`primary`) with `#FFFFFF` (`on-primary`) and `#5B21B6` (`primary-container`) for primary navigation actions and active filter tabs.
+  - **Accent (Matrix Emerald):** `#00E599` (`accent`) with `#041F12` (`on-accent`) and `#003822` (`accent-container`) for section indices, active status indicators, and high-visibility hero CTAs.
+  - **Status colors:** `#00E599` (`success`) and `#FF5449` (`error`).
+- **Hairline structure over drop shadows:** Separate sections, cards, and table rows with crisp `1px` borders (`#242C4A` `outline-variant` and `#3E4970` `outline`) and tonal surface steps rather than heavy drop shadows.
+- **Sharp geometry:** Use `0px`–`2px` border radii (`rounded-none` / `2px`) on containers, cards, buttons, inputs, tabs, and tables. Reserve `9999px` only for explicitly circular indicators.
+- **Typography:**
+  - **Space Grotesk (`500`)** (`font-display`, `font-headline`, `font-title`) for display statements, headlines, and titles with tight negative tracking: desktop `display-lg` `52px/56px -1.2px`, `headline-lg` `34px/40px -0.6px`, `headline-md` `24px/30px -0.3px`, `title-md` `16px/24px`; mobile `display-lg-mobile` `34px/38px -0.6px`, `headline-lg-mobile` `26px/31px -0.4px`.
+  - **Geist Mono (`400` / `500`)** (`font-body`, `font-label`) for body copy (`13px/21px`), uppercase index labels (`label-lg` `12px/16px 0.8px`, `label-sm` `11px/15px 0.9px`), table values, and button labels.
+  - Use `tabular-nums` for metrics (`14+ YRS`) and numbered indices (`01`–`05`).
+- **Layout & responsiveness:** Anchor desktop (`1280px`) to a 12-column grid inside a `1200px` max-width container with `32px` page margins; collapse multi-column splits cleanly into a single column on mobile (`390px`) with `20px` page margins.
+- **Motion & focus states:** Keep interactive state transitions and focus rings crisp and immediate (`120ms ease-out`) without layout shift (keep consistent borders across active/inactive states). Always preserve visible keyboard focus states using Tailwind's full outline utility set (`focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`, or `focus-visible:outline-primary` on accent-filled surfaces).
+- **Voice & content:** Keep copy direct, factual, and engineering-led. Use sentence case for Space Grotesk headings, uppercase Geist Mono for index labels/table headers/buttons, and verb-led action labels (e.g., `Discuss a Role`, `Export as Resume`, `View Repository`).
+
+### Working with Existing Styles & Prerequisites
+
+- The legacy `tailwind.config.ts` and `src/globals.css` predate `Syssu Telemetry` (`tailwind.config.ts` currently maps `primary` to `colors.slate[50]` and does not yet register `Syssu Telemetry` tokens, spacing, typography, motion, or font roles). Do not copy legacy colors or patterns into new work, and wire semantic tokens from `Documentation/design-system/tokens.json` into `tailwind.config.ts` before using sticker-sheet utility classes.
+- See `Documentation/design-system/README.md` ("Tailwind & Font Prerequisites") before implementing UI for `tailwindcss@3.3.3` caveats (`text-balance`/`text-pretty` require Tailwind `>=3.4` or custom CSS) and font-loading setup (`Space Grotesk`, `Geist Mono`, and `Material Symbols Outlined` are not yet loaded in `_document.tsx`/`_app.tsx`, and `next@13.5.4` predates `Geist_Mono` in `next/font/google`).
+- If design tokens or component specs are intentionally changed, update `Documentation/design-system/` to keep documentation and code aligned.
 
 ## Advisory Code-Length Targets
 
