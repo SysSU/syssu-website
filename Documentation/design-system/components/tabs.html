@@ -1,0 +1,115 @@
+<!--
+  Syssu Telemetry — Tabs Component Sticker Sheet
+  Category: Navigation
+  Source: https://stitch.google.com/projects/3676432827998856143 (assets/canvas_node_node_12612918193752074890)
+-->
+
+<!-- Variant: Horizontal -->
+<div class="w-full">
+  <!-- COMPONENT: tabs-horizontal -->
+  <div
+    data-component-id="tabs-horizontal"
+    data-component-type="tabs"
+    data-component-variant="horizontal"
+    class="w-full"
+  >
+    <div
+      role="tablist"
+      aria-label="Expertise filter"
+      class="flex flex-wrap items-center gap-xs border-b border-outline-variant pb-md"
+    >
+      <button
+        type="button"
+        role="tab"
+        id="tab-all"
+        aria-selected="true"
+        aria-controls="panel-all"
+        tabindex="0"
+        class="px-md py-sm bg-primary text-on-primary border border-primary font-label text-label-lg uppercase rounded-none transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <span data-design-text-token="label-lg">All (05)</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-leadership"
+        aria-selected="false"
+        aria-controls="panel-leadership"
+        tabindex="-1"
+        class="px-md py-sm bg-surface text-on-surface-variant border border-outline-variant font-label text-label-lg uppercase rounded-none transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <span data-design-text-token="label-lg">Leadership</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-automation"
+        aria-selected="false"
+        aria-controls="panel-automation"
+        tabindex="-1"
+        class="px-md py-sm bg-surface text-on-surface-variant border border-outline-variant font-label text-label-lg uppercase rounded-none transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <span data-design-text-token="label-lg">Automation</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-compliance"
+        aria-selected="false"
+        aria-controls="panel-compliance"
+        tabindex="-1"
+        class="px-md py-sm bg-surface text-on-surface-variant border border-outline-variant font-label text-label-lg uppercase rounded-none transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <span data-design-text-token="label-lg">Compliance</span>
+      </button>
+    </div>
+
+    <div
+      role="tabpanel"
+      id="panel-all"
+      aria-labelledby="tab-all"
+      tabindex="0"
+      class="pt-md"
+    >
+      <p class="font-body text-body-md text-on-surface-variant">
+        Showing all 5 core QA &amp; automation capabilities.
+      </p>
+    </div>
+    <div
+      role="tabpanel"
+      id="panel-leadership"
+      aria-labelledby="tab-leadership"
+      tabindex="0"
+      hidden
+      class="pt-md"
+    >
+      <p class="font-body text-body-md text-on-surface-variant">
+        Showing QA leadership capabilities.
+      </p>
+    </div>
+    <div
+      role="tabpanel"
+      id="panel-automation"
+      aria-labelledby="tab-automation"
+      tabindex="0"
+      hidden
+      class="pt-md"
+    >
+      <p class="font-body text-body-md text-on-surface-variant">
+        Showing test automation capabilities.
+      </p>
+    </div>
+    <div
+      role="tabpanel"
+      id="panel-compliance"
+      aria-labelledby="tab-compliance"
+      tabindex="0"
+      hidden
+      class="pt-md"
+    >
+      <p class="font-body text-body-md text-on-surface-variant">
+        Showing audit &amp; compliance capabilities.
+      </p>
+    </div>
+  </div>
+</div>
