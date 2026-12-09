@@ -53,8 +53,7 @@ export default function RootLayout({
   }, [currentShadowColor, countDirection]);
 
   const currentShade =
-    POSSIBLE_SHADE_COLORS.find((_, index) => index === currentShadowColor) ??
-    POSSIBLE_SHADE_COLORS[0];
+    POSSIBLE_SHADE_COLORS.at(currentShadowColor) ?? POSSIBLE_SHADE_COLORS[0];
 
   return (
     <main className={`flex ${inter.className}`}>

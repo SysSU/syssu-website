@@ -7,6 +7,17 @@ export interface ISocialLink {
   url: string;
 }
 
+const ALLOWED_URL_PROTOCOLS = new Set(['https:', 'http:', 'mailto:']);
+
+function isSafeSocialUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value);
+    return ALLOWED_URL_PROTOCOLS.has(parsed.protocol);
+  } catch {
+    return false;
+  }
+}
+
 function isSocialLink(value: unknown): value is ISocialLink {
   if (typeof value !== 'object' || value === null) {
     return false;
@@ -16,7 +27,8 @@ function isSocialLink(value: unknown): value is ISocialLink {
   return (
     typeof candidate.name === 'string' &&
     typeof candidate.type === 'string' &&
-    typeof candidate.url === 'string'
+    typeof candidate.url === 'string' &&
+    isSafeSocialUrl(candidate.url)
   );
 }
 

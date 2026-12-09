@@ -1,3 +1,4 @@
+import { defineConfig } from 'eslint/config';
 import js from '@eslint/js';
 import nextPlugin from '@next/eslint-plugin-next';
 import prettierConfig from 'eslint-config-prettier';
@@ -15,9 +16,19 @@ import tseslint from 'typescript-eslint';
 const tsFiles = ['**/*.ts', '**/*.tsx'];
 const jsFiles = ['**/*.js', '**/*.jsx', '**/*.mjs', '**/*.cjs'];
 const codeFiles = [...tsFiles, ...jsFiles];
-const cypressFiles = ['src/**/*.cy.ts', 'src/**/*.cy.tsx', 'cypress/**/*.ts'];
+const reactFiles = [
+  'src/**/*.{js,jsx,ts,tsx}',
+  'mdx-components.tsx',
+  'cypress/**/*.{jsx,tsx}',
+];
+const cypressFiles = [
+  'src/**/*.cy.ts',
+  'src/**/*.cy.tsx',
+  'cypress/**/*.ts',
+  'cypress/**/*.tsx',
+];
 
-export default tseslint.config(
+export default defineConfig(
   {
     ignores: [
       '.next/**',
@@ -86,7 +97,7 @@ export default tseslint.config(
 
   // React, React Hooks, JSX Accessibility, and Next.js Core Web Vitals
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
+    files: reactFiles,
     ...reactPlugin.configs.flat.recommended,
     settings: {
       react: {
@@ -97,23 +108,26 @@ export default tseslint.config(
       ...reactPlugin.configs.flat.recommended.rules,
       'react/no-danger': 'error',
       'react/jsx-no-script-url': 'error',
-      'react/jsx-no-target-blank': 'error',
     },
   },
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
+    files: reactFiles,
     ...reactPlugin.configs.flat['jsx-runtime'],
   },
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
+    files: reactFiles,
     ...reactHooksPlugin.configs.flat.recommended,
+    rules: {
+      ...reactHooksPlugin.configs.flat.recommended.rules,
+      'react-hooks/exhaustive-deps': 'error',
+    },
   },
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
+    files: reactFiles,
     ...jsxA11yPlugin.flatConfigs.recommended,
   },
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
+    files: reactFiles,
     ...nextPlugin.flatConfig.coreWebVitals,
   },
 
@@ -175,7 +189,6 @@ export default tseslint.config(
       'sonarjs/no-collapsible-if': 'error',
 
       // Control flow and clarity
-      curly: ['error', 'all'],
       eqeqeq: ['error', 'always'],
       'no-nested-ternary': 'error',
       'no-else-return': ['error', { allowElseIf: false }],
@@ -252,7 +265,7 @@ export default tseslint.config(
 
   // Config files may contain numeric styling/layout constants
   {
-    files: ['tailwind.config.ts', 'cypress.config.ts', 'eslint.config.mjs'],
+    files: ['tailwind.config.ts', 'cypress.config.ts'],
     rules: {
       '@typescript-eslint/no-magic-numbers': 'off',
     },
@@ -335,5 +348,13 @@ export default tseslint.config(
   },
 
   // Disable ESLint formatting rules that conflict with Prettier (must be last)
-  prettierConfig
+  prettierConfig,
+
+  // Re-enable Prettier-safe curly rule disabled by eslint-config-prettier
+  {
+    files: codeFiles,
+    rules: {
+      curly: ['error', 'all'],
+    },
+  }
 );
