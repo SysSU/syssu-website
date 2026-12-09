@@ -1,4 +1,3 @@
-import React from 'react';
 import ProfileDetails from './Details';
 
 const selectors = {
