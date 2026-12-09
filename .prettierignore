@@ -1,0 +1,10 @@
+.next
+node_modules
+out
+build
+coverage
+yarn.lock
+next-env.d.ts
+cypress/screenshots
+cypress/videos
+public/site.webmanifest

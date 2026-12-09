@@ -1,5 +1,4 @@
-import React from 'react';
-import SocialLinks, { ISocialLink } from './SocialLinks';
+import SocialLinks, { type ISocialLink } from './SocialLinks';
 import { friendlyIDFromStr } from '../../utils/Strings';
 import SocialLinksData from '../../../data/json/socialLinks.json';
 
