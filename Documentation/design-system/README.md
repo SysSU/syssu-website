@@ -16,20 +16,13 @@ Canonical design system documentation imported from Google Stitch for `syssu.com
   - [`components/tabs.html`](./components/tabs.html) — `tabs-horizontal`.
   - [`components/typography.html`](./components/typography.html) — `typography-display`, `typography-headline`, `typography-body`, `typography-label`, `typography-label-sm`.
 
-## Tailwind & Font Prerequisites
+## Tailwind & Font Setup
 
-The current repository still uses legacy styling (`tailwind.config.ts`, `src/globals.css`, `src/pages/_document.tsx`) that predates `Syssu Telemetry`. Before using sticker-sheet utility classes in components, complete these setup steps:
+`Syssu Telemetry` tokens and font roles are wired into the application:
 
-1. **Map semantic tokens into `tailwind.config.ts`:**
-   - Currently `tailwind.config.ts` maps `primary` to `colors.slate[50]` (`#f8fafc`) and defines none of the `Syssu Telemetry` utilities (`bg-surface`, `bg-surface-container-*`, `bg-accent`, `border-outline`, `border-outline-variant`, `px-lg`, `py-md`, `text-display-lg`, `duration-state-change`, `ease-state-change`, or `font-*` roles). Copying sticker-sheet classes before updating `tailwind.config.ts` will render `bg-primary` off-white and silently drop custom utilities.
-   - Register these implicit font-role aliases used by the sticker sheets (`tokens.fontRoles` in `tokens.json`):
-     - `font-display`, `font-headline`, `font-title` → `Space Grotesk`
-     - `font-body`, `font-label` → `Geist Mono`
-2. **Tailwind `3.3.3` compatibility (`text-balance` / `text-pretty`):**
-   - `yarn.lock` currently pins `tailwindcss@3.3.3`, which does **not** include `text-balance` or `text-pretty` (added in Tailwind v3.4.0 and referenced in `components/typography.html`). Either upgrade Tailwind to `>=3.4`, define custom CSS utilities (`text-wrap: balance` / `text-wrap: pretty`), or omit those classes until upgraded.
-3. **Load required fonts & icons:**
-   - Neither **Space Grotesk** (`500`), **Geist Mono** (`400`, `500`), nor **Material Symbols Outlined** is loaded yet in `src/pages/_document.tsx` or `src/pages/_app.tsx`.
-   - `next@13.5.4` predates `Geist_Mono` in `next/font/google`, so load fonts via Google Fonts `<link>` tags in `_document.tsx`, the `geist` package, or `next/font/local`.
+1. **Semantic tokens (`tailwind.config.ts`):** All `Syssu Telemetry` colors (including `surface-container-lowest`), typography tokens, spacing tokens, transition tokens, and font-role aliases (`font-display`, `font-headline`, `font-title` → `Space Grotesk`; `font-body` → `Inter`; `font-label` → `Geist Mono`) are registered in `tailwind.config.ts` aligned with Stitch screen `node_4042589126666177263`.
+2. **Tailwind `3.3.3` compatibility (`src/globals.css`):** Custom `@layer utilities` definitions provide `.text-balance` (`text-wrap: balance`) and `.text-pretty` (`text-wrap: pretty`) alongside `.material-symbols-outlined` and `.cosmic-grid-bg`.
+3. **Fonts & icons (`src/pages/_document.tsx`):** `Space Grotesk`, `Inter`, `Geist Mono`, and `Material Symbols Outlined` are loaded via Google Fonts `<link>` tags in `_document.tsx` (`next@13.5.4` predates `Geist_Mono` in `next/font/google`).
 
 ## Local Fixes Applied After Stitch Export
 

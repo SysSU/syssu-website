@@ -5,12 +5,12 @@
 ## Repository Context
 
 - Default branch: `master`.
-- Architecture: Next.js 13 (Pages Router), React 18, TypeScript (`strict: true`), Tailwind CSS 3, MDX content, Cypress component tests, Prettier, and Yarn 1 (`yarn.lock`).
+- Architecture: Next.js 13 (Pages Router), React 18, TypeScript (`strict: true`), Tailwind CSS 3, Cypress component tests, Prettier, and Yarn 1 (`yarn.lock`).
 - Preserve the existing separation between pages (`src/pages/`), API routes (`src/pages/api/`), components (`src/components/`), utilities (`src/utils/`), content/data (`data/`), and design system documentation (`Documentation/design-system/`).
 
 ## Engineering Standards
 
-- **Preserve application behavior**: Maintain existing UI, styling, routing, MDX rendering, and data behavior unless a change is explicitly requested.
+- **Preserve application behavior**: Maintain existing UI, styling, routing, and data behavior unless a change is explicitly requested.
 - **Follow established architecture**: Do not introduce unnecessary architectural layers, new package managers, or major framework upgrades without explicit authorization.
 - **Avoid unnecessary abstractions**: Keep implementations straightforward and cohesive. Do not extract artificial helpers or over-engineer patterns to chase metrics.
 - **Fix root causes**: Address underlying typing, validation, accessibility, or logic issues directly rather than masking symptoms.
@@ -29,7 +29,7 @@ When creating or modifying UI, layout, styling, components, or visual content in
 
 ### Core Design Rules
 
-- **Dark-mode space-obsidian surfaces:** Use `#0A0D18` (`surface`) as the page ground and tonal container steps `#101424` (`surface-container-low`), `#14192C` (`surface-container`), and `#1C223B` (`surface-container-high`). Use `#E8ECFF` (`on-surface`) for primary text and `#9CA6C9` (`on-surface-variant`) for secondary text.
+- **Dark-mode space-obsidian surfaces:** Use `#0A0D18` (`surface`) as the page ground and tonal container steps `#060810` (`surface-container-lowest`), `#101424` (`surface-container-low`), `#14192C` (`surface-container`), and `#1C223B` (`surface-container-high`). Use `#E8ECFF` (`on-surface`) for primary text and `#9CA6C9` (`on-surface-variant`) for secondary text.
 - **Brand & telemetry accents:**
   - **Primary (Cosmic Violet):** `#7C3AED` (`primary`) with `#FFFFFF` (`on-primary`) and `#5B21B6` (`primary-container`) for primary navigation actions and active filter tabs.
   - **Accent (Matrix Emerald):** `#00E599` (`accent`) with `#041F12` (`on-accent`) and `#003822` (`accent-container`) for section indices, active status indicators, and high-visibility hero CTAs.
@@ -37,18 +37,20 @@ When creating or modifying UI, layout, styling, components, or visual content in
 - **Hairline structure over drop shadows:** Separate sections, cards, and table rows with crisp `1px` borders (`#242C4A` `outline-variant` and `#3E4970` `outline`) and tonal surface steps rather than heavy drop shadows.
 - **Sharp geometry:** Use `0px`–`2px` border radii (`rounded-none` / `2px`) on containers, cards, buttons, inputs, tabs, and tables. Reserve `9999px` only for explicitly circular indicators.
 - **Typography:**
-  - **Space Grotesk (`500`)** (`font-display`, `font-headline`, `font-title`) for display statements, headlines, and titles with tight negative tracking: desktop `display-lg` `52px/56px -1.2px`, `headline-lg` `34px/40px -0.6px`, `headline-md` `24px/30px -0.3px`, `title-md` `16px/24px`; mobile `display-lg-mobile` `34px/38px -0.6px`, `headline-lg-mobile` `26px/31px -0.4px`.
-  - **Geist Mono (`400` / `500`)** (`font-body`, `font-label`) for body copy (`13px/21px`), uppercase index labels (`label-lg` `12px/16px 0.8px`, `label-sm` `11px/15px 0.9px`), table values, and button labels.
+  - **Space Grotesk (`500`)** (`font-display`, `font-headline`, `font-title`) for display statements, headlines, and titles with tight negative tracking: desktop `display-lg` `56px` (`1.08`, `-0.025em`), `headline-lg` `32px` (`1.18`, `-0.015em`), `headline-md` `24px` (`1.25`, `-0.0125em`), `title-md` `17px` (`1.35`); mobile `display-lg-mobile` `38px` (`1.1`, `-0.02em`), `headline-lg-mobile` `26px` (`1.2`, `-0.01em`).
+  - **Inter (`400` / `500`)** (`font-body`) for body copy (`body-md` `15px`, `1.6`).
+  - **Geist Mono (`400` / `500`)** (`font-label`) for uppercase index labels (`label-lg` `12px`, `1.2`, `0.08em`; `label-sm` `11px`, `1.2`, `0.09em`), table headers, metadata, and button labels.
   - Use `tabular-nums` for metrics (`14+ YRS`) and numbered indices (`01`–`05`).
-- **Layout & responsiveness:** Anchor desktop (`1280px`) to a 12-column grid inside a `1200px` max-width container with `32px` page margins; collapse multi-column splits cleanly into a single column on mobile (`390px`) with `20px` page margins.
-- **Motion & focus states:** Keep interactive state transitions and focus rings crisp and immediate (`120ms ease-out`) without layout shift (keep consistent borders across active/inactive states). Always preserve visible keyboard focus states using Tailwind's full outline utility set (`focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`, or `focus-visible:outline-primary` on accent-filled surfaces).
+- **Layout & responsiveness:** Anchor desktop (`1280px`) to a 12-column grid inside a `1200px` max-width container with `40px` page margins (`page-margin`); collapse multi-column splits cleanly into a single column on mobile (`390px`) with `20px` page margins (`page-margin-mobile`).
+- **Motion & focus states:** Keep interactive state transitions (`state-change` `160ms cubic-bezier(0.2, 0.8, 0.2, 1)`) and focus rings (`focus-ring` `120ms ease-out`) crisp and immediate without layout shift (keep consistent borders across active/inactive states). Always preserve visible keyboard focus states using Tailwind's full outline utility set (`focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`, or `focus-visible:outline-primary` on accent-filled surfaces).
 - **Voice & content:** Keep copy direct, factual, and engineering-led. Use sentence case for Space Grotesk headings, uppercase Geist Mono for index labels/table headers/buttons, and verb-led action labels (e.g., `Discuss a Role`, `Export as Resume`, `View Repository`).
 
-### Working with Existing Styles & Prerequisites
+### Tailwind & Font Setup
 
-- The legacy `tailwind.config.ts` and `src/globals.css` predate `Syssu Telemetry` (`tailwind.config.ts` currently maps `primary` to `colors.slate[50]` and does not yet register `Syssu Telemetry` tokens, spacing, typography, motion, or font roles). Do not copy legacy colors or patterns into new work, and wire semantic tokens from `Documentation/design-system/tokens.json` into `tailwind.config.ts` before using sticker-sheet utility classes.
-- See `Documentation/design-system/README.md` ("Tailwind & Font Prerequisites") before implementing UI for `tailwindcss@3.3.3` caveats (`text-balance`/`text-pretty` require Tailwind `>=3.4` or custom CSS) and font-loading setup (`Space Grotesk`, `Geist Mono`, and `Material Symbols Outlined` are not yet loaded in `_document.tsx`/`_app.tsx`, and `next@13.5.4` predates `Geist_Mono` in `next/font/google`).
-- If design tokens or component specs are intentionally changed, update `Documentation/design-system/` to keep documentation and code aligned.
+- Semantic `Syssu Telemetry` tokens (colors including `surface-container-lowest`, typography scale, spacing, border radii, motion durations/easing, and font-role aliases) are registered in `tailwind.config.ts`.
+- `src/globals.css` provides Tailwind `3.3.3` compatibility utilities (`.text-balance`, `.text-pretty`), `.material-symbols-outlined`, `.cosmic-grid-bg`, and light-ink `@media print` overrides for resume export.
+- `src/pages/_document.tsx` loads `Space Grotesk`, `Inter`, `Geist Mono`, and `Material Symbols Outlined` via Google Fonts `<link>` tags (`next@13.5.4` predates `Geist_Mono` in `next/font/google`).
+- See `Documentation/design-system/README.md` for full setup details. If design tokens or component specs are intentionally changed, update `Documentation/design-system/` to keep documentation and code aligned.
 
 ## Advisory Code-Length Targets
 
