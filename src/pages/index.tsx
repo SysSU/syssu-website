@@ -14,9 +14,16 @@ export default function Home({
   projects = DEFAULT_PORTFOLIO_DATA.projects,
   experience = DEFAULT_PORTFOLIO_DATA.experience,
 }: Partial<PortfolioData>) {
+  const portfolioData: PortfolioData = {
+    siteSettings,
+    capabilities,
+    projects,
+    experience,
+  };
+
   return (
     <>
-      <HeroSection siteSettings={siteSettings} />
+      <HeroSection siteSettings={siteSettings} portfolioData={portfolioData} />
       <CapabilitiesSection
         capabilities={capabilities}
         coreTooling={siteSettings.coreTooling}

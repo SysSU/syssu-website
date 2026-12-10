@@ -1,29 +1,60 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 import {
+  DEFAULT_PORTFOLIO_DATA,
   DEFAULT_SITE_SETTINGS,
   NAV_ITEMS,
+  type PortfolioData,
   type SiteSettings,
 } from '@data/portfolio';
+import { openResumePdfInNewTab } from '@/lib/resume/exportResumePdf';
 import profileImage from '@public/profileImage.jpg';
 
 interface HeroSectionProps {
-  onExportResume?: () => void;
+  onExportResume?: () => void | Promise<void>;
+  portfolioData?: PortfolioData;
   siteSettings?: SiteSettings;
 }
 
 const SECONDARY_ACTION_CLASS =
   'inline-flex items-center justify-center px-md lg:px-lg py-md bg-surface-container text-on-surface border border-outline-variant font-label text-label-lg uppercase rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
-function triggerPrint(): void {
-  window.print();
-}
-
 export default function HeroSection({
-  onExportResume = triggerPrint,
+  onExportResume,
+  portfolioData,
   siteSettings = DEFAULT_SITE_SETTINGS,
 }: HeroSectionProps) {
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
   const portraitSrc = siteSettings.portraitImageUrl ?? profileImage;
+
+  async function handleExportClick(): Promise<void> {
+    if (isExporting) {
+      return;
+    }
+
+    setExportError(null);
+    setIsExporting(true);
+
+    try {
+      if (onExportResume !== undefined) {
+        await Promise.resolve(onExportResume());
+      } else {
+        const resolvedPortfolio: PortfolioData = portfolioData ?? {
+          ...DEFAULT_PORTFOLIO_DATA,
+          siteSettings,
+        };
+        await openResumePdfInNewTab(resolvedPortfolio);
+      }
+    } catch {
+      setExportError(
+        'Unable to generate the resume PDF right now. Please try again.'
+      );
+    } finally {
+      setIsExporting(false);
+    }
+  }
 
   return (
     <section className="w-full border-b border-outline-variant cosmic-grid-bg">
@@ -69,8 +100,12 @@ export default function HeroSection({
               </div>
               <button
                 type="button"
-                onClick={onExportResume}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-md lg:px-lg py-md bg-surface-container text-on-surface border border-outline-variant font-label text-label-lg uppercase rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                disabled={isExporting}
+                aria-busy={isExporting}
+                onClick={() => {
+                  void handleExportClick();
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-md lg:px-lg py-md bg-surface-container text-on-surface border border-outline-variant font-label text-label-lg uppercase rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <span
                   className="material-symbols-outlined text-title-md text-accent"
@@ -78,8 +113,18 @@ export default function HeroSection({
                 >
                   description
                 </span>
-                <span>Export as Resume</span>
+                <span>
+                  {isExporting ? 'Generating PDF...' : 'Export as Resume'}
+                </span>
               </button>
+              {exportError !== null && (
+                <p
+                  role="alert"
+                  className="w-full font-body text-body-md text-error"
+                >
+                  {exportError}
+                </p>
+              )}
             </div>
 
             <nav

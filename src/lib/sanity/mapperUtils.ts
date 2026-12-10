@@ -24,3 +24,28 @@ export function pickStringList(
 
   return cleaned.length > 0 ? cleaned : fallback;
 }
+
+export function isSafeHref(href: string | undefined): href is string {
+  if (typeof href !== 'string') {
+    return false;
+  }
+
+  const trimmed = href.trim();
+  if (
+    (trimmed.startsWith('/') && !trimmed.startsWith('//')) ||
+    trimmed.startsWith('#')
+  ) {
+    return true;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    return (
+      parsed.protocol === 'https:' ||
+      parsed.protocol === 'http:' ||
+      parsed.protocol === 'mailto:'
+    );
+  } catch {
+    return false;
+  }
+}

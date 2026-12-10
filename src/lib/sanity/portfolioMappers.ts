@@ -14,7 +14,7 @@ import {
   type SiteSettings,
 } from '@data/portfolio';
 import { resolveSanityImageUrl } from './image';
-import { pickNonEmptyString, pickStringList } from './mapperUtils';
+import { isSafeHref, pickNonEmptyString, pickStringList } from './mapperUtils';
 import type {
   RawSanityCapability,
   RawSanityExperience,
@@ -77,8 +77,7 @@ function mapContactChannels(
         item.label.trim().length > 0 &&
         typeof item.value === 'string' &&
         item.value.trim().length > 0 &&
-        typeof item.href === 'string' &&
-        item.href.trim().length > 0
+        isSafeHref(item.href)
     )
     .map((item) => ({
       label: item.label.trim(),
@@ -231,7 +230,7 @@ function mapSingleProject(item: RawSanityProject): ProjectItem | null {
     typeof item.repoLabel !== 'string' ||
     typeof item.title !== 'string' ||
     typeof item.summary !== 'string' ||
-    typeof item.repoUrl !== 'string'
+    !isSafeHref(item.repoUrl)
   ) {
     return null;
   }
