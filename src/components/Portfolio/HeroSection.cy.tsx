@@ -37,6 +37,42 @@ describe('<HeroSection />', () => {
     cy.get('@exportResume').should('have.been.calledOnce');
   });
 
+  it('shows a loading state while resume PDF generation is in progress', () => {
+    let resolveExport: (() => void) | undefined;
+    const onExportResume = cy.stub().callsFake(
+      () =>
+        new Promise<void>((resolve) => {
+          resolveExport = resolve;
+        })
+    );
+
+    cy.mount(<HeroSection onExportResume={onExportResume} />);
+
+    cy.contains('button', 'Export as Resume').click();
+    cy.contains('button', 'Generating PDF...')
+      .should('be.disabled')
+      .and('have.attr', 'aria-busy', 'true');
+
+    cy.then(() => {
+      resolveExport?.();
+    });
+
+    cy.contains('button', 'Export as Resume')
+      .should('not.be.disabled')
+      .and('have.attr', 'aria-busy', 'false');
+  });
+
+  it('displays an accessible alert when resume PDF export fails', () => {
+    const onExportResume = cy.stub().rejects(new Error('Export failed'));
+    cy.mount(<HeroSection onExportResume={onExportResume} />);
+
+    cy.contains('button', 'Export as Resume').click();
+    cy.get('[role="alert"]')
+      .should('be.visible')
+      .and('contain.text', 'Unable to generate the resume PDF right now.');
+    cy.contains('button', 'Export as Resume').should('not.be.disabled');
+  });
+
   it('shows mobile quick-jump section links without overflow at narrow mobile and tablet widths', () => {
     cy.viewport(320, 844);
     cy.mount(<HeroSection />);

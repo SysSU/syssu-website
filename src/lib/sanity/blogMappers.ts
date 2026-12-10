@@ -1,5 +1,5 @@
 import { resolveSanityImageUrl } from './image';
-import { pickNonEmptyString, pickStringList } from './mapperUtils';
+import { isSafeHref, pickNonEmptyString, pickStringList } from './mapperUtils';
 import type {
   BlogBodyBlock,
   BlogCoverImage,
@@ -146,27 +146,4 @@ export function formatPostDate(isoDate: string): string {
     .toUpperCase();
 }
 
-export function isSafeHref(href: string | undefined): href is string {
-  if (typeof href !== 'string') {
-    return false;
-  }
-
-  const trimmed = href.trim();
-  if (
-    (trimmed.startsWith('/') && !trimmed.startsWith('//')) ||
-    trimmed.startsWith('#')
-  ) {
-    return true;
-  }
-
-  try {
-    const parsed = new URL(trimmed);
-    return (
-      parsed.protocol === 'https:' ||
-      parsed.protocol === 'http:' ||
-      parsed.protocol === 'mailto:'
-    );
-  } catch {
-    return false;
-  }
-}
+export { isSafeHref };

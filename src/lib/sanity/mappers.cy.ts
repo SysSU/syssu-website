@@ -116,4 +116,54 @@ describe('Sanity data mappers and fallbacks', () => {
     expect(isSafeHref('//evil.com/path')).to.equal(false);
     expect(isSafeHref('data:text/html,unsafe')).to.equal(false);
   });
+
+  it('rejects projects with empty or unsafe repo URLs and unsafe contact channels', () => {
+    const unsafeHref = ['java', 'script:alert(1)'].join('');
+    const mappedProjects = mapProjects([
+      {
+        indexLabel: '01 // VALID',
+        repoLabel: 'REPO 01',
+        title: 'Valid Repo',
+        summary: 'Valid project entry.',
+        repoUrl: 'https://github.com/SysSU/valid-repo',
+      },
+      {
+        indexLabel: '02 // EMPTY',
+        repoLabel: 'REPO 02',
+        title: 'Empty Repo URL',
+        summary: 'Missing URL.',
+        repoUrl: '   ',
+      },
+      {
+        indexLabel: '03 // UNSAFE',
+        repoLabel: 'REPO 03',
+        title: 'Unsafe Repo URL',
+        summary: 'Unsafe protocol.',
+        repoUrl: unsafeHref,
+      },
+    ]);
+
+    expect(mappedProjects).to.have.length(1);
+    expect(mappedProjects[0].title).to.equal('Valid Repo');
+
+    const mappedSettings = mapSiteSettings({
+      contactChannels: [
+        {
+          label: 'Email',
+          value: 'sel@syssu.com',
+          href: 'mailto:sel@syssu.com',
+          external: false,
+        },
+        {
+          label: 'Unsafe',
+          value: 'Bad Link',
+          href: unsafeHref,
+          external: true,
+        },
+      ],
+    });
+
+    expect(mappedSettings.contactChannels).to.have.length(1);
+    expect(mappedSettings.contactChannels[0].label).to.equal('Email');
+  });
 });
