@@ -1,7 +1,11 @@
-import { PROJECTS, type ProjectItem } from '../../../data/portfolio';
+import { PROJECTS, type ProjectItem } from '@data/portfolio';
 
 interface ProjectCardProps {
   project: ProjectItem;
+}
+
+interface ProjectsSectionProps {
+  projects?: readonly ProjectItem[];
 }
 
 function ProjectCard({ project }: ProjectCardProps) {
@@ -86,7 +90,9 @@ function ProjectCard({ project }: ProjectCardProps) {
   );
 }
 
-export default function ProjectsSection() {
+export default function ProjectsSection({
+  projects = PROJECTS,
+}: ProjectsSectionProps) {
   return (
     <section
       id="projects"
@@ -116,7 +122,7 @@ export default function ProjectsSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-lg">
-          {PROJECTS.map((project) => (
+          {projects.map((project) => (
             <ProjectCard key={project.repoLabel} project={project} />
           ))}
         </div>

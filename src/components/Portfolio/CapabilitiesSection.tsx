@@ -1,10 +1,16 @@
 import { type KeyboardEvent, useRef, useState } from 'react';
+import { buildCapabilityTabs } from '@/lib/sanity/mappers';
 import {
   CAPABILITIES,
-  CAPABILITY_TABS,
   CORE_TOOLING,
   type CapabilityFilter,
-} from '../../../data/portfolio';
+  type CapabilityItem,
+} from '@data/portfolio';
+
+interface CapabilitiesSectionProps {
+  capabilities?: readonly CapabilityItem[];
+  coreTooling?: readonly string[];
+}
 
 const ACTIVE_TAB_CLASS =
   'px-sm py-xs lg:px-md lg:py-sm bg-primary text-on-primary border border-primary font-label text-label-lg uppercase rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
@@ -12,13 +18,18 @@ const ACTIVE_TAB_CLASS =
 const INACTIVE_TAB_CLASS =
   'px-sm py-xs lg:px-md lg:py-sm bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg uppercase rounded-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-on-surface hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
-function getNextTabIndex(key: string, currentIndex: number): number | null {
-  const lastIndex = CAPABILITY_TABS.length - 1;
+const LAST_TAB_OFFSET = 1;
+
+function getNextTabIndex(
+  key: string,
+  state: { currentIndex: number; count: number }
+): number | null {
+  const lastIndex = state.count - LAST_TAB_OFFSET;
   switch (key) {
     case 'ArrowRight':
-      return currentIndex === lastIndex ? 0 : currentIndex + 1;
+      return state.currentIndex === lastIndex ? 0 : state.currentIndex + 1;
     case 'ArrowLeft':
-      return currentIndex === 0 ? lastIndex : currentIndex - 1;
+      return state.currentIndex === 0 ? lastIndex : state.currentIndex - 1;
     case 'Home':
       return 0;
     case 'End':
@@ -28,26 +39,31 @@ function getNextTabIndex(key: string, currentIndex: number): number | null {
   }
 }
 
-export default function CapabilitiesSection() {
+export default function CapabilitiesSection({
+  capabilities = CAPABILITIES,
+  coreTooling = CORE_TOOLING,
+}: CapabilitiesSectionProps) {
   const [activeFilter, setActiveFilter] = useState<CapabilityFilter>('all');
   const tabRefs = useRef<Map<CapabilityFilter, HTMLButtonElement | null>>(
     new Map()
   );
 
-  const activeTab =
-    CAPABILITY_TABS.find((tab) => tab.filter === activeFilter) ??
-    CAPABILITY_TABS[0];
+  const tabs = buildCapabilityTabs(capabilities.length);
+  const activeTab = tabs.find((tab) => tab.filter === activeFilter) ?? tabs[0];
 
   function handleTabKeyDown(
     event: KeyboardEvent<HTMLButtonElement>,
     index: number
   ): void {
-    const nextIndex = getNextTabIndex(event.key, index);
+    const nextIndex = getNextTabIndex(event.key, {
+      currentIndex: index,
+      count: tabs.length,
+    });
     if (nextIndex === null) {
       return;
     }
 
-    const nextTab = CAPABILITY_TABS.at(nextIndex);
+    const nextTab = tabs.at(nextIndex);
     if (nextTab === undefined) {
       return;
     }
@@ -87,7 +103,7 @@ export default function CapabilitiesSection() {
             aria-label="Filter capabilities by discipline"
             className="flex flex-wrap items-center gap-xs border-b border-outline-variant pb-md print:hidden"
           >
-            {CAPABILITY_TABS.map((tab, index) => {
+            {tabs.map((tab, index) => {
               const isSelected = tab.filter === activeFilter;
               return (
                 <button
@@ -139,12 +155,12 @@ export default function CapabilitiesSection() {
 
             <div className="border-t border-outline lg:hidden" />
 
-            {CAPABILITIES.map((capability) => {
+            {capabilities.map((capability) => {
               const isVisible =
                 activeFilter === 'all' || capability.category === activeFilter;
               return (
                 <div
-                  key={capability.index}
+                  key={`${capability.index}-${capability.title}`}
                   data-category={capability.category}
                   className={`${
                     isVisible ? 'grid' : 'hidden print:grid'
@@ -178,7 +194,7 @@ export default function CapabilitiesSection() {
             </span>
           </div>
           <div className="lg:col-span-8 flex flex-wrap items-center gap-xs">
-            {CORE_TOOLING.map((tool) => (
+            {coreTooling.map((tool) => (
               <span
                 key={tool}
                 className="px-sm py-xs lg:px-md bg-surface-container border border-outline-variant font-label text-label-lg text-on-surface"

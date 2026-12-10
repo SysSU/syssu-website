@@ -55,6 +55,42 @@ export interface ContactChannel {
   readonly external: boolean;
 }
 
+export interface SiteSettings {
+  readonly brandLabel: string;
+  readonly headerStatusText: string;
+  readonly primaryCtaLabel: string;
+  readonly primaryCtaUrl: string;
+  readonly linkedinUrl: string;
+  readonly githubUrl: string;
+  readonly heroEyebrow: string;
+  readonly heroHeadline: string;
+  readonly heroBio: string;
+  readonly profileName: string;
+  readonly profileSpecBadge: string;
+  readonly profileRoleLabel: string;
+  readonly profileLocationLabel: string;
+  readonly portraitImageUrl: string | null;
+  readonly portraitImageAlt: string;
+  readonly heroMetrics: readonly HeroMetric[];
+  readonly coreTooling: readonly string[];
+  readonly approachHeading: string;
+  readonly approachParagraphs: readonly string[];
+  readonly workflowImageUrl: string | null;
+  readonly workflowImageAlt: string;
+  readonly contactLocationLabel: string;
+  readonly contactChannels: readonly ContactChannel[];
+  readonly footerName: string;
+  readonly footerLocation: string;
+  readonly footerExperienceLabel: string;
+}
+
+export interface PortfolioData {
+  readonly siteSettings: SiteSettings;
+  readonly capabilities: readonly CapabilityItem[];
+  readonly projects: readonly ProjectItem[];
+  readonly experience: readonly ExperienceItem[];
+}
+
 export const CONTACT_EMAIL = 'mailto:sel@syssu.com';
 export const LINKEDIN_URL =
   'https://www.linkedin.com/in/seldon-stone-b9836546/';
@@ -62,29 +98,34 @@ export const GITHUB_URL = 'https://github.com/SysSU';
 
 export const NAV_ITEMS: readonly NavItem[] = [
   {
-    href: '#capabilities',
+    href: '/#capabilities',
     desktopLabel: '01 CAPABILITIES',
     mobileLabel: 'Skills',
   },
   {
-    href: '#projects',
+    href: '/#projects',
     desktopLabel: '02 PROJECTS',
     mobileLabel: 'Projects',
   },
   {
-    href: '#experience',
+    href: '/#experience',
     desktopLabel: '03 EXPERIENCE',
     mobileLabel: 'Roles',
   },
   {
-    href: '#approach',
+    href: '/#approach',
     desktopLabel: '04 APPROACH',
     mobileLabel: 'AI QA',
   },
   {
-    href: '#contact',
+    href: '/#contact',
     desktopLabel: '05 CONTACT',
     mobileLabel: 'Contact',
+  },
+  {
+    href: '/blog',
+    desktopLabel: '06 BLOG',
+    mobileLabel: 'Blog',
   },
 ];
 
@@ -301,3 +342,44 @@ export const CONTACT_CHANNELS: readonly ContactChannel[] = [
     external: true,
   },
 ];
+
+export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  brandLabel: 'SYSSU.COM',
+  headerStatusText: 'OPEN TO SENIOR QA, SDET & LEAD ROLES',
+  primaryCtaLabel: 'Discuss a Role',
+  primaryCtaUrl: CONTACT_EMAIL,
+  linkedinUrl: LINKEDIN_URL,
+  githubUrl: GITHUB_URL,
+  heroEyebrow: 'SENIOR QA AUTOMATION ENGINEER | QA LEAD | AI-ASSISTED TESTING',
+  heroHeadline: 'Test automation. Quality leadership. AI-assisted QA.',
+  heroBio:
+    'I’m Vernon Stone. Most teams know me as Seldon. I bring over 14 years of experience in software quality assurance, combining hands-on automation, test strategy, and team leadership across web, mobile, APIs, and complex integrations.',
+  profileName: 'VERNON (SELDON) STONE',
+  profileSpecBadge: 'SPEC: 14+ YRS',
+  profileRoleLabel: 'SENIOR QA LEAD',
+  profileLocationLabel: 'REDDING, CALIFORNIA',
+  portraitImageUrl: null,
+  portraitImageAlt: 'Vernon (Seldon) Stone',
+  heroMetrics: HERO_METRICS,
+  coreTooling: CORE_TOOLING,
+  approachHeading: 'Structured context, verified against the app.',
+  approachParagraphs: [
+    'At Second Nature, I worked with AI to document application and property-accounting integration workflows that weren’t explicit in existing test cases. Adding system behavior, configuration rules, and expected outcomes to the repository gave AI better context and helped it write more accurate test cases.',
+    'AI accelerates documentation, test planning, and test authoring, but AI output is never trusted on its own. Every generated test and result is independently verified against actual application behavior.',
+  ],
+  workflowImageUrl: null,
+  workflowImageAlt:
+    'Futuristic isometric technical illustration of the three-stage AI-assisted QA workflow: 01 Context into 02 AI Authoring into 03 Verified',
+  contactLocationLabel: 'REMOTE & REDDING, CA',
+  contactChannels: CONTACT_CHANNELS,
+  footerName: 'VERNON (SELDON) STONE',
+  footerLocation: 'REDDING, CALIFORNIA',
+  footerExperienceLabel: '14+ YEARS EXPERIENCE',
+};
+
+export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
+  siteSettings: DEFAULT_SITE_SETTINGS,
+  capabilities: CAPABILITIES,
+  projects: PROJECTS,
+  experience: EXPERIENCE,
+};

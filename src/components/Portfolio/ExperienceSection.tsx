@@ -1,6 +1,12 @@
-import { EXPERIENCE } from '../../../data/portfolio';
+import { EXPERIENCE, type ExperienceItem } from '@data/portfolio';
 
-export default function ExperienceSection() {
+interface ExperienceSectionProps {
+  experience?: readonly ExperienceItem[];
+}
+
+export default function ExperienceSection({
+  experience = EXPERIENCE,
+}: ExperienceSectionProps) {
   return (
     <section
       id="experience"
@@ -26,11 +32,11 @@ export default function ExperienceSection() {
         </div>
 
         <div className="border-t border-outline">
-          {EXPERIENCE.map((item, idx) => {
-            const isLast = idx === EXPERIENCE.length - 1;
+          {experience.map((item, idx) => {
+            const isLast = idx === experience.length - 1;
             return (
               <div
-                key={item.company}
+                key={`${item.company}-${item.period}`}
                 className={`print-break-avoid py-lg grid grid-cols-1 lg:grid-cols-12 gap-sm lg:gap-md ${
                   isLast ? '' : 'border-b border-outline-variant'
                 }`}

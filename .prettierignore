@@ -8,3 +8,7 @@ next-env.d.ts
 cypress/screenshots
 cypress/videos
 public/site.webmanifest
+sanity/node_modules
+sanity/dist
+sanity/.sanity
+sanity/yarn.lock
