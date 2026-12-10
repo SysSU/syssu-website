@@ -36,6 +36,9 @@ export default defineConfig(
       'cypress/screenshots/**',
       'cypress/videos/**',
       'public/**',
+      'sanity/node_modules/**',
+      'sanity/dist/**',
+      'sanity/.sanity/**',
     ],
   },
 

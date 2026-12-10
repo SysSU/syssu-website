@@ -1,8 +1,16 @@
 import Image from 'next/image';
-import { CONTACT_CHANNELS } from '../../../data/portfolio';
-import aiQaWorkflowImage from '../../../public/ai-qa-workflow-dark.jpg';
+import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '@data/portfolio';
+import aiQaWorkflowImage from '@public/ai-qa-workflow-dark.jpg';
 
-export default function ApproachContactSection() {
+interface ApproachContactSectionProps {
+  siteSettings?: SiteSettings;
+}
+
+export default function ApproachContactSection({
+  siteSettings = DEFAULT_SITE_SETTINGS,
+}: ApproachContactSectionProps) {
+  const workflowSrc = siteSettings.workflowImageUrl ?? aiQaWorkflowImage;
+
   return (
     <section
       id="approach"
@@ -20,21 +28,20 @@ export default function ApproachContactSection() {
               </span>
             </div>
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
-              Structured context, verified against the app.
+              {siteSettings.approachHeading}
             </h2>
-            <p className="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
-              At Second Nature, I worked with AI to document application and
-              property-accounting integration workflows that weren&rsquo;t
-              explicit in existing test cases. Adding system behavior,
-              configuration rules, and expected outcomes to the repository gave
-              AI better context and helped it write more accurate test cases.
-            </p>
-            <p className="font-body text-body-md text-on-surface text-pretty max-w-prose">
-              AI accelerates documentation, test planning, and test authoring,
-              but AI output is never trusted on its own. Every generated test
-              and result is independently verified against actual application
-              behavior.
-            </p>
+            {siteSettings.approachParagraphs.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                className={`font-body text-body-md text-pretty max-w-prose ${
+                  index === siteSettings.approachParagraphs.length - 1
+                    ? 'text-on-surface'
+                    : 'text-on-surface-variant'
+                }`}
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           <div
@@ -51,8 +58,8 @@ export default function ApproachContactSection() {
             </div>
             <div className="aspect-[4/3] lg:aspect-auto lg:flex-1 flex items-center justify-center overflow-hidden bg-surface-container-low relative">
               <Image
-                src={aiQaWorkflowImage}
-                alt="Futuristic isometric technical illustration of the three-stage AI-assisted QA workflow: 01 Context into 02 AI Authoring into 03 Verified"
+                src={workflowSrc}
+                alt={siteSettings.workflowImageAlt}
                 fill
                 sizes="(min-width: 1024px) 42vw, 100vw"
                 className="object-contain"
@@ -69,11 +76,11 @@ export default function ApproachContactSection() {
                 05 // CONTACT
               </span>
               <span className="font-label text-label-sm uppercase text-on-surface-variant">
-                REMOTE &amp; REDDING, CA
+                {siteSettings.contactLocationLabel}
               </span>
             </div>
             <div className="border-t border-outline">
-              {CONTACT_CHANNELS.map((channel) => (
+              {siteSettings.contactChannels.map((channel) => (
                 <a
                   key={channel.label}
                   href={channel.href}

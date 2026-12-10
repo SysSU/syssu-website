@@ -1,5 +1,14 @@
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { CONTACT_EMAIL, NAV_ITEMS } from '../../../data/portfolio';
+import {
+  DEFAULT_SITE_SETTINGS,
+  NAV_ITEMS,
+  type SiteSettings,
+} from '@data/portfolio';
+
+interface SiteHeaderProps {
+  siteSettings?: SiteSettings;
+}
 
 const NAV_LINK_CLASS = [
   'hidden lg:inline-flex items-center relative px-sm py-xs border border-transparent',
@@ -12,7 +21,9 @@ const NAV_LINK_CLASS = [
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
 ].join(' ');
 
-export default function SiteHeader() {
+export default function SiteHeader({
+  siteSettings = DEFAULT_SITE_SETTINGS,
+}: SiteHeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -40,13 +51,13 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-30 w-full border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur-sm print:hidden">
       <div className="max-w-[1200px] mx-auto px-page-margin-mobile lg:px-page-margin py-md flex items-center justify-between gap-sm lg:gap-lg">
         <div className="flex items-center gap-sm lg:gap-md">
-          <a
-            href="#top"
+          <Link
+            href="/#top"
             onClick={closeMobileMenu}
             className="font-label text-label-lg uppercase text-on-surface tracking-wider hover:text-accent transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            SYSSU.COM
-          </a>
+            {siteSettings.brandLabel}
+          </Link>
           <span
             className="w-2 h-2 bg-accent inline-block xl:hidden"
             aria-hidden="true"
@@ -60,7 +71,7 @@ export default function SiteHeader() {
               className="w-2 h-2 bg-accent inline-block shrink-0"
               aria-hidden="true"
             />
-            <span>OPEN TO SENIOR QA, SDET &amp; LEAD ROLES</span>
+            <span>{siteSettings.headerStatusText}</span>
           </span>
         </div>
 
@@ -69,15 +80,15 @@ export default function SiteHeader() {
           className="flex items-center gap-xs shrink-0"
         >
           {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} className={NAV_LINK_CLASS}>
+            <Link key={item.href} href={item.href} className={NAV_LINK_CLASS}>
               {item.desktopLabel}
-            </a>
+            </Link>
           ))}
           <a
-            href={CONTACT_EMAIL}
+            href={siteSettings.primaryCtaUrl}
             className="ml-xs shrink-0 inline-flex items-center justify-center px-md py-sm bg-primary text-on-primary font-label text-label-lg uppercase rounded-sm transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Discuss a Role
+            {siteSettings.primaryCtaLabel}
           </a>
           <button
             type="button"
@@ -115,10 +126,10 @@ export default function SiteHeader() {
                 className="w-2 h-2 bg-accent inline-block shrink-0"
                 aria-hidden="true"
               />
-              <span>OPEN TO SENIOR QA, SDET &amp; LEAD ROLES</span>
+              <span>{siteSettings.headerStatusText}</span>
             </div>
             {NAV_ITEMS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={closeMobileMenu}
@@ -131,7 +142,7 @@ export default function SiteHeader() {
                 >
                   arrow_forward
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </nav>

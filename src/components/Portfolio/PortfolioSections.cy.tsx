@@ -3,7 +3,7 @@ import {
   EXPERIENCE,
   NAV_ITEMS,
   PROJECTS,
-} from '../../../data/portfolio';
+} from '@data/portfolio';
 import ApproachContactSection from './ApproachContactSection';
 import BackToTopButton from './BackToTopButton';
 import ExperienceSection from './ExperienceSection';
@@ -16,7 +16,7 @@ describe('Portfolio layout and content sections', () => {
     cy.viewport(1280, 800);
     cy.mount(<SiteHeader />);
 
-    cy.contains('a', 'SYSSU.COM').should('have.attr', 'href', '#top');
+    cy.contains('a', 'SYSSU.COM').should('have.attr', 'href', '/#top');
     cy.contains('OPEN TO SENIOR QA, SDET & LEAD ROLES').should('be.visible');
     NAV_ITEMS.forEach((item) => {
       cy.contains('a', item.desktopLabel)
@@ -55,7 +55,14 @@ describe('Portfolio layout and content sections', () => {
         .should('have.attr', 'href', item.href);
     });
 
-    cy.get('#mobile-navigation-drawer').contains('a', '02 PROJECTS').click();
+    cy.get('#mobile-navigation-drawer')
+      .contains('a', '02 PROJECTS')
+      .then(($link) => {
+        $link[0].addEventListener('click', (event) => {
+          event.preventDefault();
+        });
+      })
+      .click();
     cy.get('#mobile-navigation-drawer').should('not.exist');
 
     cy.get('button[aria-controls="mobile-navigation-drawer"]').click();
