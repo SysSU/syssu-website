@@ -16,6 +16,8 @@
     "typecheck": "tsc --noEmit",
     "check": "eslint . --max-warnings 0 && tsc --noEmit && prettier --check .",
     "test": "cypress run --component",
+    "ai:test": "cypress run --component --quiet --reporter dot",
+    "ai:lint": "eslint . --max-warnings 0 --no-color",
     "prepare": "husky"
   },
   "lint-staged": {
