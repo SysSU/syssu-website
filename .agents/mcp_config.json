@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tzero-mcp": {
+      "command": "npx",
+      "args": ["-y", "tzero-mcp@latest"]
+    }
+  }
+}

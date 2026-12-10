@@ -2,6 +2,13 @@
 
 `eslint.config.mjs` and `tsconfig.json` are the authoritative sources for programmatically enforced lint and compiler rules. Do not duplicate those rule lists or thresholds here; this file covers engineering judgment and policies that static analysis cannot enforce.
 
+## AST Navigation, Quiet CLI & Token-Saving Rules
+
+- **AST-First Navigation:** Use the AST MCP tool (`tzero-mcp`) or `ast-grep` (or `npx -y @ast-grep/cli`) to inspect file outlines, exports, and function/class signatures before reading source files. Read only the targeted line ranges needed.
+- **Structural Refactoring:** Use `ast-grep` (or `npx -y @ast-grep/cli`) instead of regex search-and-replace for multi-file symbol renames or AST pattern edits.
+- **Filter CLI Outputs via Pipes & Quiet Scripts:** Never run unfiltered `yarn test`, `yarn build`, or verbose linters directly. Always run via `./.agents/run-quiet.sh "<cmd>"`, use `yarn ai:test` / `yarn ai:lint`, or pipe commands through quiet flags and tail filters (e.g., `NO_COLOR=1 yarn test --silent 2>&1 | tail -n 50`) so passing tests and ANSI codes never enter context.
+- **Concise Output:** Do not restate prompts, narrate steps beforehand, or paste full edited code blocks in chat—summarize changes in 3 bullets or fewer.
+
 ## Repository Context
 
 - Default branch: `master`.
