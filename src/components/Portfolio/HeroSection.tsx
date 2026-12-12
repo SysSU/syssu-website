@@ -59,8 +59,11 @@ export default function HeroSection({
   return (
     <section className="w-full border-b border-outline-variant cosmic-grid-bg">
       <div className="max-w-[1200px] mx-auto px-page-margin-mobile lg:px-page-margin py-xl lg:py-2xl">
-        <div className="flex flex-col lg:grid lg:grid-cols-12 print:grid print:grid-cols-12 gap-lg lg:gap-xl print:gap-md items-stretch">
-          <div className="order-1 lg:order-2 print:order-2 lg:col-span-7 print:col-span-8 flex flex-col justify-between gap-lg lg:gap-xl print:gap-md">
+        <div className="flex flex-col md:grid md:grid-cols-12 print:grid print:grid-cols-12 gap-lg lg:gap-xl print:gap-md items-stretch">
+          <div
+            data-testid="hero-intro"
+            className="order-1 md:order-2 print:order-2 md:col-span-7 print:col-span-8 md:print:col-span-8 flex flex-col justify-between gap-lg lg:gap-xl print:gap-md"
+          >
             <div className="flex flex-col gap-sm lg:gap-md">
               <span className="inline-flex items-center gap-xs font-label text-label-sm uppercase text-accent">
                 {siteSettings.heroEyebrow}
@@ -73,7 +76,10 @@ export default function HeroSection({
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-sm lg:gap-md order-2 lg:order-3 print:hidden">
+            <div
+              data-testid="hero-actions"
+              className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-sm lg:gap-md order-2 md:order-3 print:hidden"
+            >
               <a
                 href={siteSettings.primaryCtaUrl}
                 className="w-full sm:w-auto inline-flex items-center justify-center px-lg py-md bg-accent text-on-accent font-label text-label-lg uppercase rounded-sm transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -129,7 +135,7 @@ export default function HeroSection({
 
             <nav
               aria-label="Section navigation"
-              className="flex flex-wrap items-center justify-between lg:hidden border-t border-b border-outline-variant py-xs gap-xs order-3 print:hidden"
+              className="flex flex-wrap items-center justify-between md:hidden border-t border-b border-outline-variant py-xs gap-xs order-3 print:hidden"
             >
               {NAV_ITEMS.map((item) => (
                 <Link
@@ -142,7 +148,10 @@ export default function HeroSection({
               ))}
             </nav>
 
-            <div className="grid grid-cols-3 border-t border-b border-outline-variant bg-surface-container-lowest/70 order-4 lg:order-2">
+            <div
+              data-testid="hero-metrics"
+              className="grid grid-cols-3 border-t border-b border-outline-variant bg-surface-container-lowest/70 order-4 md:order-2"
+            >
               {siteSettings.heroMetrics.map((metric, idx) => (
                 <div
                   key={metric.label}
@@ -169,7 +178,10 @@ export default function HeroSection({
             </div>
           </div>
 
-          <div className="order-2 lg:order-1 print:order-1 lg:col-span-5 print:col-span-4 bg-surface-container border border-outline flex flex-col justify-between">
+          <div
+            data-testid="portrait-plate"
+            className="order-2 md:order-1 print:order-1 md:col-span-5 print:col-span-4 md:print:col-span-4 w-full max-w-[390px] mx-auto md:max-w-none print:max-w-none bg-surface-container border border-outline flex flex-col justify-between"
+          >
             <div className="flex items-center justify-between gap-sm p-sm lg:p-md border-b border-outline-variant bg-surface-container-lowest">
               <span className="font-label text-label-sm uppercase text-on-surface-variant">
                 {siteSettings.profileName}
@@ -179,13 +191,16 @@ export default function HeroSection({
               </span>
             </div>
 
-            <div className="aspect-square lg:aspect-auto lg:flex-1 print:aspect-square overflow-hidden relative">
+            <div
+              data-testid="portrait-frame"
+              className="aspect-square md:aspect-auto md:flex-1 print:aspect-square print:flex-none md:print:aspect-square md:print:flex-none overflow-hidden relative"
+            >
               <Image
                 src={portraitSrc}
                 alt={siteSettings.portraitImageAlt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 42vw, 100vw"
+                sizes="(min-width: 768px) 42vw, (min-width: 430px) 390px, 100vw"
                 className="object-cover object-center"
               />
             </div>

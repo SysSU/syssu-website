@@ -1,5 +1,91 @@
 import HeroSection from './HeroSection';
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from '@data/portfolio';
+import {
+  CONTACT_EMAIL,
+  DEFAULT_SITE_SETTINGS,
+  GITHUB_URL,
+  LINKEDIN_URL,
+} from '@data/portfolio';
+
+interface TwoColumnOptions {
+  width: number;
+  height: number;
+  minPlateWidth?: number;
+}
+
+function assertNoHorizontalOverflow(viewportWidth: number): void {
+  cy.document().then((doc) => {
+    expect(doc.documentElement.scrollWidth).to.be.at.most(viewportWidth);
+  });
+}
+
+function assertSingleColumnOrder(): void {
+  cy.get('[data-testid="hero-intro"]').then(($intro) => {
+    cy.get('[data-testid="portrait-plate"]').then(($plate) => {
+      const introRect = $intro[0].getBoundingClientRect();
+      const plateRect = $plate[0].getBoundingClientRect();
+      expect(introRect.bottom).to.be.at.most(plateRect.top);
+    });
+  });
+
+  cy.get('[data-testid="hero-actions"]').then(($actions) => {
+    cy.get('nav[aria-label="Section navigation"]').then(($nav) => {
+      cy.get('[data-testid="hero-metrics"]').then(($metrics) => {
+        const actionsRect = $actions[0].getBoundingClientRect();
+        const navRect = $nav[0].getBoundingClientRect();
+        const metricsRect = $metrics[0].getBoundingClientRect();
+        expect(actionsRect.bottom).to.be.at.most(navRect.top);
+        expect(navRect.bottom).to.be.at.most(metricsRect.top);
+      });
+    });
+  });
+}
+
+function assertSquarePortraitFrame(): void {
+  cy.get('[data-testid="portrait-frame"]').then(($frame) => {
+    const frameRect = $frame[0].getBoundingClientRect();
+    expect(Math.abs(frameRect.width - frameRect.height)).to.be.at.most(2);
+  });
+}
+
+function assertTwoColumnLayout({
+  width,
+  height,
+  minPlateWidth,
+}: TwoColumnOptions): void {
+  cy.viewport(width, height);
+  cy.mount(<HeroSection />);
+  cy.get('nav[aria-label="Section navigation"]').should('not.be.visible');
+
+  cy.get('[data-testid="portrait-plate"]').then(($plate) => {
+    cy.get('[data-testid="hero-intro"]').then(($intro) => {
+      const plateRect = $plate[0].getBoundingClientRect();
+      const introRect = $intro[0].getBoundingClientRect();
+      expect(plateRect.right).to.be.at.most(introRect.left);
+      expect(plateRect.width).to.be.lessThan(width * 0.5);
+      expect(plateRect.width).to.be.lessThan(introRect.width);
+      expect(Math.abs(plateRect.height - introRect.height)).to.be.at.most(2);
+      if (minPlateWidth !== undefined) {
+        expect(plateRect.width).to.be.greaterThan(minPlateWidth);
+      }
+    });
+  });
+
+  assertNoHorizontalOverflow(width);
+}
+
+function assertTabletRightColumnOrder(): void {
+  cy.get('h1').then(($h1) => {
+    cy.get('[data-testid="hero-metrics"]').then(($metrics) => {
+      cy.get('[data-testid="hero-actions"]').then(($actions) => {
+        const h1Rect = $h1[0].getBoundingClientRect();
+        const metricsRect = $metrics[0].getBoundingClientRect();
+        const actionsRect = $actions[0].getBoundingClientRect();
+        expect(h1Rect.bottom).to.be.at.most(metricsRect.top);
+        expect(metricsRect.bottom).to.be.at.most(actionsRect.top);
+      });
+    });
+  });
+}
 
 describe('<HeroSection />', () => {
   it('renders headline, metrics, portrait metadata, and external links', () => {
@@ -73,7 +159,7 @@ describe('<HeroSection />', () => {
     cy.contains('button', 'Export as Resume').should('not.be.disabled');
   });
 
-  it('shows mobile quick-jump section links without overflow at narrow mobile and tablet widths', () => {
+  it('renders single-column with visible section nav and no overflow at narrow phone width (320px)', () => {
     cy.viewport(320, 844);
     cy.mount(<HeroSection />);
 
@@ -86,7 +172,113 @@ describe('<HeroSection />', () => {
         expect(element.getBoundingClientRect().height).to.be.at.least(24);
       });
 
-    cy.viewport(768, 1024);
+    assertSingleColumnOrder();
+    assertSquarePortraitFrame();
+    assertNoHorizontalOverflow(320);
+  });
+
+  it('caps portrait plate to content width and preserves 1:1 aspect at phone width (390px)', () => {
+    cy.viewport(390, 844);
+    cy.mount(<HeroSection />);
+
     cy.get('nav[aria-label="Section navigation"]').should('be.visible');
+    cy.get('[data-testid="portrait-plate"]').then(($plate) => {
+      const plateRect = $plate[0].getBoundingClientRect();
+      expect(plateRect.width).to.be.at.most(350);
+    });
+
+    assertSingleColumnOrder();
+    assertSquarePortraitFrame();
+    assertNoHorizontalOverflow(390);
+  });
+
+  it('caps and centers the portrait plate at wide mobile width (640px)', () => {
+    cy.viewport(640, 900);
+    cy.mount(<HeroSection />);
+
+    cy.get('nav[aria-label="Section navigation"]').should('be.visible');
+    assertSingleColumnOrder();
+    assertSquarePortraitFrame();
+
+    cy.get('section').then(($section) => {
+      cy.get('[data-testid="portrait-plate"]').then(($plate) => {
+        const sectionRect = $section[0].getBoundingClientRect();
+        const plateRect = $plate[0].getBoundingClientRect();
+        const leftMargin = plateRect.left - sectionRect.left;
+        const rightMargin = sectionRect.right - plateRect.right;
+        expect(plateRect.width).to.be.at.most(390);
+        expect(Math.abs(leftMargin - rightMargin)).to.be.at.most(2);
+      });
+    });
+
+    assertNoHorizontalOverflow(640);
+  });
+
+  it('switches to the 5:7 two-column layout and hides inline section nav at 768px', () => {
+    assertTwoColumnLayout({ width: 768, height: 1024 });
+    assertTabletRightColumnOrder();
+  });
+
+  it('maintains the 5:7 two-column layout without overflow at 996px', () => {
+    assertTwoColumnLayout({ width: 996, height: 900 });
+    assertTabletRightColumnOrder();
+  });
+
+  it('removes the 390px portrait cap and renders 56px desktop display heading at 1280px', () => {
+    assertTwoColumnLayout({ width: 1280, height: 800, minPlateWidth: 390 });
+    assertTabletRightColumnOrder();
+
+    cy.get('h1').should(($h1) => {
+      const fontSize = getComputedStyle($h1[0]).fontSize;
+      expect(fontSize).to.equal('56px');
+    });
+  });
+
+  it('configures portrait Image responsive sizes, alt text, framing, and sharp plate geometry', () => {
+    cy.mount(<HeroSection />);
+
+    cy.get('[data-testid="portrait-plate"]').should(
+      'have.css',
+      'border-radius',
+      '0px'
+    );
+    cy.get('[data-testid="portrait-frame"] img')
+      .should('have.attr', 'alt', DEFAULT_SITE_SETTINGS.portraitImageAlt)
+      .and(
+        'have.attr',
+        'sizes',
+        '(min-width: 768px) 42vw, (min-width: 430px) 390px, 100vw'
+      )
+      .and('have.class', 'object-cover')
+      .and('have.class', 'object-center');
+  });
+
+  it('preserves heading/CTA DOM order before the portrait and print layout classes', () => {
+    cy.mount(<HeroSection />);
+
+    cy.get('h1').then(($h1) => {
+      cy.contains('a', 'Discuss a Role').then(($cta) => {
+        cy.get('[data-testid="portrait-frame"] img').then(($img) => {
+          const h1ToImg = $h1[0].compareDocumentPosition($img[0]);
+          const ctaToImg = $cta[0].compareDocumentPosition($img[0]);
+          expect(h1ToImg & Node.DOCUMENT_POSITION_FOLLOWING).to.not.equal(0);
+          expect(ctaToImg & Node.DOCUMENT_POSITION_FOLLOWING).to.not.equal(0);
+        });
+      });
+    });
+
+    cy.get('[data-testid="hero-intro"]')
+      .should('have.class', 'print:col-span-8')
+      .and('have.class', 'md:print:col-span-8');
+    cy.get('[data-testid="portrait-plate"]')
+      .should('have.class', 'print:max-w-none')
+      .and('have.class', 'print:col-span-4')
+      .and('have.class', 'md:print:col-span-4')
+      .and('have.class', 'print:order-1');
+    cy.get('[data-testid="portrait-frame"]')
+      .should('have.class', 'print:aspect-square')
+      .and('have.class', 'print:flex-none')
+      .and('have.class', 'md:print:aspect-square')
+      .and('have.class', 'md:print:flex-none');
   });
 });
