@@ -208,6 +208,13 @@ export const siteSettingsSchema = {
       ],
     },
     {
+      name: 'resumePhone',
+      title: 'Resume Phone Number',
+      type: 'string',
+      description:
+        'Optional phone number included only under Contact in the downloaded PDF resume. Never displayed on the website.',
+    },
+    {
       name: 'footerName',
       title: 'Footer Name',
       type: 'string',

@@ -3,6 +3,7 @@ import {
   buildResumeFilename,
   buildResumeViewModel,
   formatReadableLabel,
+  toSafeTelHref,
 } from './resumeData';
 
 describe('resumeData utilities', () => {
@@ -156,5 +157,113 @@ describe('resumeData utilities', () => {
     expect(viewModel.projects[0].repoDisplay).to.equal('');
     expect(viewModel.projects[1].repoUrl).to.equal(null);
     expect(viewModel.projects[1].repoDisplay).to.equal('');
+  });
+
+  it('includes a formatted Phone contact after Email when resumePhone is populated', () => {
+    const customPortfolio: PortfolioData = {
+      ...DEFAULT_PORTFOLIO_DATA,
+      siteSettings: {
+        ...DEFAULT_PORTFOLIO_DATA.siteSettings,
+        resumePhone: '  +1 (530) 555-0199  ',
+      },
+    };
+
+    const viewModel = buildResumeViewModel(customPortfolio);
+
+    expect(viewModel.contacts.map((item) => item.label)).to.deep.equal([
+      'Email',
+      'Phone',
+      'LinkedIn',
+      'GitHub',
+      'Portfolio',
+    ]);
+    expect(viewModel.contacts[1]).to.deep.equal({
+      label: 'Phone',
+      displayValue: '+1 (530) 555-0199',
+      href: 'tel:+15305550199',
+    });
+  });
+
+  it('places Phone first when Email is absent and avoids duplicate Phone contacts', () => {
+    const withoutEmail: PortfolioData = {
+      ...DEFAULT_PORTFOLIO_DATA,
+      siteSettings: {
+        ...DEFAULT_PORTFOLIO_DATA.siteSettings,
+        resumePhone: '(530) 555-0199',
+        contactChannels:
+          DEFAULT_PORTFOLIO_DATA.siteSettings.contactChannels.filter(
+            (channel) => channel.label !== 'Email'
+          ),
+      },
+    };
+    const withoutEmailVm = buildResumeViewModel(withoutEmail);
+
+    expect(withoutEmailVm.contacts.map((item) => item.label)).to.deep.equal([
+      'Phone',
+      'LinkedIn',
+      'GitHub',
+      'Portfolio',
+    ]);
+    expect(withoutEmailVm.contacts[0].href).to.equal('tel:5305550199');
+
+    const withExistingPhone: PortfolioData = {
+      ...DEFAULT_PORTFOLIO_DATA,
+      siteSettings: {
+        ...DEFAULT_PORTFOLIO_DATA.siteSettings,
+        resumePhone: '(530) 555-0199',
+        contactChannels: [
+          ...DEFAULT_PORTFOLIO_DATA.siteSettings.contactChannels,
+          {
+            label: 'phone',
+            value: '530-555-0100',
+            href: 'https://syssu.com/contact',
+            external: false,
+          },
+        ],
+      },
+    };
+    const existingPhoneVm = buildResumeViewModel(withExistingPhone);
+
+    expect(
+      existingPhoneVm.contacts.filter(
+        (item) => item.label.toLowerCase() === 'phone'
+      )
+    ).to.have.length(1);
+  });
+
+  it('omits Phone when blank and falls back to plain text when resumePhone is non-dialable', () => {
+    const scriptValue = ['java', 'script:alert(1)'].join('');
+    const blankVm = buildResumeViewModel({
+      ...DEFAULT_PORTFOLIO_DATA,
+      siteSettings: {
+        ...DEFAULT_PORTFOLIO_DATA.siteSettings,
+        resumePhone: '   ',
+      },
+    });
+    expect(blankVm.contacts.map((item) => item.label)).to.deep.equal([
+      'Email',
+      'LinkedIn',
+      'GitHub',
+      'Portfolio',
+    ]);
+
+    const extensionVm = buildResumeViewModel({
+      ...DEFAULT_PORTFOLIO_DATA,
+      siteSettings: {
+        ...DEFAULT_PORTFOLIO_DATA.siteSettings,
+        resumePhone: '530-555-0199 ext 4',
+      },
+    });
+    expect(extensionVm.contacts[1]).to.deep.equal({
+      label: 'Phone',
+      displayValue: '530-555-0199 ext 4',
+      href: null,
+    });
+
+    expect(toSafeTelHref('(530) 555-0199')).to.equal('tel:5305550199');
+    expect(toSafeTelHref('+1 530-555-0199')).to.equal('tel:+15305550199');
+    expect(toSafeTelHref('530-555-0199 ext 4')).to.equal(null);
+    expect(toSafeTelHref('---')).to.equal(null);
+    expect(toSafeTelHref(scriptValue)).to.equal(null);
   });
 });

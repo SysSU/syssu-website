@@ -99,4 +99,27 @@ describe('generateResumePdfBlob (browser bundle)', () => {
       expect(consoleErrorSpy.callCount).to.equal(0);
     });
   });
+
+  it('renders a valid PDF blob when resumePhone is populated with a tel: link', () => {
+    const consoleErrorSpy = cy.spy(console, 'error').as('consoleError');
+    const phonePortfolio: PortfolioData = {
+      ...DEFAULT_PORTFOLIO_DATA,
+      siteSettings: {
+        ...DEFAULT_PORTFOLIO_DATA.siteSettings,
+        resumePhone: '+1 (530) 555-0199',
+      },
+    };
+
+    cy.wrap(inspectGeneratedPdf(phonePortfolio), {
+      timeout: 15000,
+    }).should((result) => {
+      const pdf = result as PdfBlobInspection;
+      expect(pdf.isBlob).to.equal(true);
+      expect(pdf.type).to.equal('application/pdf');
+      expect(pdf.size).to.be.greaterThan(1000);
+      expect(pdf.header).to.equal('%PDF-');
+      expect(pdf.tail).to.include('%%EOF');
+      expect(consoleErrorSpy.callCount).to.equal(0);
+    });
+  });
 });
