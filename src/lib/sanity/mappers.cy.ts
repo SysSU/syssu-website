@@ -5,6 +5,7 @@ import {
   EXPERIENCE,
   PROJECTS,
 } from '@data/portfolio';
+import { PORTFOLIO_QUERY, SITE_SETTINGS_QUERY } from './queries';
 import {
   buildCapabilityTabs,
   estimateReadingTimeMinutes,
@@ -165,5 +166,18 @@ describe('Sanity data mappers and fallbacks', () => {
 
     expect(mappedSettings.contactChannels).to.have.length(1);
     expect(mappedSettings.contactChannels[0].label).to.equal('Email');
+  });
+
+  it('normalizes resumePhone across valid, padded, missing, empty, and whitespace values', () => {
+    expect(DEFAULT_SITE_SETTINGS.resumePhone).to.equal(null);
+    expect(mapSiteSettings({}).resumePhone).to.equal(null);
+    expect(mapSiteSettings({ resumePhone: null }).resumePhone).to.equal(null);
+    expect(mapSiteSettings({ resumePhone: '' }).resumePhone).to.equal(null);
+    expect(mapSiteSettings({ resumePhone: '   ' }).resumePhone).to.equal(null);
+    expect(
+      mapSiteSettings({ resumePhone: '  +1 (530) 555-0199  ' }).resumePhone
+    ).to.equal('+1 (530) 555-0199');
+    expect(PORTFOLIO_QUERY).to.include('resumePhone');
+    expect(SITE_SETTINGS_QUERY).to.not.include('resumePhone');
   });
 });

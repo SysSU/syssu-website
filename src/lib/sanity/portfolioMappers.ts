@@ -14,7 +14,12 @@ import {
   type SiteSettings,
 } from '@data/portfolio';
 import { resolveSanityImageUrl } from './image';
-import { isSafeHref, pickNonEmptyString, pickStringList } from './mapperUtils';
+import {
+  isSafeHref,
+  pickNonEmptyString,
+  pickOptionalString,
+  pickStringList,
+} from './mapperUtils';
 import type {
   RawSanityCapability,
   RawSanityExperience,
@@ -160,6 +165,7 @@ export function mapSiteSettings(
       defaults.contactLocationLabel
     ),
     contactChannels: mapContactChannels(raw.contactChannels),
+    resumePhone: pickOptionalString(raw.resumePhone),
     footerName: pickNonEmptyString(raw.footerName, defaults.footerName),
     footerLocation: pickNonEmptyString(
       raw.footerLocation,

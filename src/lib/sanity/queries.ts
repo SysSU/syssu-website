@@ -1,5 +1,4 @@
-export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSettings"][0]{
-  brandLabel,
+const SITE_SETTINGS_FIELDS = `  brandLabel,
   headerStatusText,
   primaryCtaLabel,
   primaryCtaUrl,
@@ -41,7 +40,15 @@ export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSet
   },
   footerName,
   footerLocation,
-  footerExperienceLabel
+  footerExperienceLabel`;
+
+export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSettings"][0]{
+${SITE_SETTINGS_FIELDS}
+}`;
+
+const PORTFOLIO_SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSettings"][0]{
+${SITE_SETTINGS_FIELDS},
+  resumePhone
 }`;
 
 export const CAPABILITIES_QUERY = `*[_type == "capability"] | order(order asc, index asc){
@@ -74,7 +81,7 @@ export const EXPERIENCE_QUERY = `*[_type == "experience"] | order(order asc){
 }`;
 
 export const PORTFOLIO_QUERY = `{
-  "siteSettings": ${SITE_SETTINGS_QUERY},
+  "siteSettings": ${PORTFOLIO_SITE_SETTINGS_QUERY},
   "capabilities": ${CAPABILITIES_QUERY},
   "projects": ${PROJECTS_QUERY},
   "experience": ${EXPERIENCE_QUERY}

@@ -10,6 +10,17 @@ export function pickNonEmptyString(
   return trimmed.length > 0 ? trimmed : fallback;
 }
 
+export function pickOptionalString(
+  value: string | null | undefined
+): string | null {
+  if (typeof value !== 'string') {
+    return null;
+  }
+
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
 export function pickStringList(
   values: readonly string[] | undefined,
   fallback: readonly string[]

@@ -1,12 +1,15 @@
 import {
   CONTACT_CHANNELS,
+  DEFAULT_SITE_SETTINGS,
   EXPERIENCE,
   NAV_ITEMS,
   PROJECTS,
+  type SiteSettings,
 } from '@data/portfolio';
 import ApproachContactSection from './ApproachContactSection';
 import BackToTopButton from './BackToTopButton';
 import ExperienceSection from './ExperienceSection';
+import HeroSection from './HeroSection';
 import ProjectsSection from './ProjectsSection';
 import SiteFooter from './SiteFooter';
 import SiteHeader from './SiteHeader';
@@ -167,5 +170,27 @@ describe('Portfolio layout and content sections', () => {
       .click();
 
     cy.get('@scrollTop').should('have.been.calledOnce');
+  });
+
+  it('never renders resumePhone or tel links on website sections', () => {
+    const resumePhone = '+1 (530) 555-0199';
+    const settingsWithPhone: SiteSettings = {
+      ...DEFAULT_SITE_SETTINGS,
+      resumePhone,
+    };
+
+    cy.viewport(1280, 800);
+    cy.mount(
+      <div>
+        <SiteHeader siteSettings={settingsWithPhone} />
+        <HeroSection siteSettings={settingsWithPhone} />
+        <ApproachContactSection siteSettings={settingsWithPhone} />
+        <SiteFooter siteSettings={settingsWithPhone} />
+      </div>
+    );
+
+    cy.contains(resumePhone).should('not.exist');
+    cy.contains('530-555-0199').should('not.exist');
+    cy.get('a[href^="tel:"]').should('not.exist');
   });
 });

@@ -7,7 +7,7 @@ import type {
   ProjectItem,
   SiteSettings,
 } from '@data/portfolio';
-import { isSafeHref } from '@/lib/sanity/mapperUtils';
+import { isSafeHref, pickOptionalString } from '@/lib/sanity/mapperUtils';
 
 export interface ResumeContactItem {
   readonly label: string;
@@ -126,6 +126,23 @@ function stripUrlScheme(url: string): string {
     : withoutProtocol;
 }
 
+const DIALABLE_PHONE_PATTERN = /^\+?[\d\s().-]+$/;
+
+export function toSafeTelHref(phone: string): string | null {
+  const trimmed = phone.trim();
+  if (!DIALABLE_PHONE_PATTERN.test(trimmed)) {
+    return null;
+  }
+
+  const hasLeadingPlus = trimmed.startsWith('+');
+  const digits = trimmed.replace(/\D/g, '');
+  if (digits.length === 0) {
+    return null;
+  }
+
+  return hasLeadingPlus ? `tel:+${digits}` : `tel:${digits}`;
+}
+
 export function toSafePdfHref(href: string): string | null {
   const trimmed = href.trim();
   if (
@@ -207,11 +224,53 @@ function buildWebsiteInfo(brandLabel: string): {
   };
 }
 
+function buildPhoneContact(
+  resumePhone: string | null
+): ResumeContactItem | null {
+  const normalized = pickOptionalString(resumePhone);
+  if (normalized === null) {
+    return null;
+  }
+
+  return {
+    label: 'Phone',
+    displayValue: normalized,
+    href: toSafeTelHref(normalized),
+  };
+}
+
+function insertPhoneContact(
+  contacts: readonly ResumeContactItem[],
+  resumePhone: string | null
+): ResumeContactItem[] {
+  const phoneContact = buildPhoneContact(resumePhone);
+  if (phoneContact === null) {
+    return [...contacts];
+  }
+
+  const hasPhone = contacts.some(
+    (item) => item.label.toLowerCase() === 'phone'
+  );
+  if (hasPhone) {
+    return [...contacts];
+  }
+
+  const emailIndex = contacts.findIndex(
+    (item) => item.label.toLowerCase() === 'email'
+  );
+  const insertIndex = emailIndex >= 0 ? emailIndex + 1 : 0;
+  return [
+    ...contacts.slice(0, insertIndex),
+    phoneContact,
+    ...contacts.slice(insertIndex),
+  ];
+}
+
 function buildContacts(
   siteSettings: SiteSettings,
   website: { readonly url: string | null; readonly display: string }
 ): readonly ResumeContactItem[] {
-  const mapped: ResumeContactItem[] = siteSettings.contactChannels
+  const mappedChannels: ResumeContactItem[] = siteSettings.contactChannels
     .map((channel) => {
       const safeHref = toSafePdfHref(channel.href);
       return {
@@ -221,6 +280,8 @@ function buildContacts(
       };
     })
     .filter((item) => item.label.length > 0 && item.displayValue.length > 0);
+
+  const mapped = insertPhoneContact(mappedChannels, siteSettings.resumePhone);
 
   if (website.url !== null) {
     const hasWebsite = mapped.some(

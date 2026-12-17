@@ -74,6 +74,7 @@ export interface RawSanitySiteSettings {
     readonly href?: string;
     readonly external?: boolean;
   }>;
+  readonly resumePhone?: string | null;
   readonly footerName?: string;
   readonly footerLocation?: string;
   readonly footerExperienceLabel?: string;

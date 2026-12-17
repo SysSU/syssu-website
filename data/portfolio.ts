@@ -79,6 +79,7 @@ export interface SiteSettings {
   readonly workflowImageAlt: string;
   readonly contactLocationLabel: string;
   readonly contactChannels: readonly ContactChannel[];
+  readonly resumePhone: string | null;
   readonly footerName: string;
   readonly footerLocation: string;
   readonly footerExperienceLabel: string;
@@ -372,6 +373,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     'Futuristic isometric technical illustration of the three-stage AI-assisted QA workflow: 01 Context into 02 AI Authoring into 03 Verified',
   contactLocationLabel: 'REMOTE & REDDING, CA',
   contactChannels: CONTACT_CHANNELS,
+  resumePhone: null,
   footerName: 'VERNON (SELDON) STONE',
   footerLocation: 'REDDING, CALIFORNIA',
   footerExperienceLabel: '14+ YEARS EXPERIENCE',
