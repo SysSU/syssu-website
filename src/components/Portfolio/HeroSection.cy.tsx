@@ -281,4 +281,65 @@ describe('<HeroSection />', () => {
       .and('have.class', 'md:print:aspect-square')
       .and('have.class', 'md:print:flex-none');
   });
+
+  it('renders the updated framed hero bio background on mobile and desktop', () => {
+    [
+      { width: 390, height: 844 },
+      { width: 1280, height: 800 },
+    ].forEach(({ width, height }) => {
+      cy.viewport(width, height);
+      cy.mount(<HeroSection />);
+
+      cy.get('[data-testid="hero-bio"]')
+        .should('be.visible')
+        .and('contain.text', DEFAULT_SITE_SETTINGS.heroBio)
+        .and('have.class', 'text-on-surface')
+        .and('have.class', 'bg-surface-container-lowest/80')
+        .and('have.class', 'backdrop-blur-sm')
+        .and('have.class', 'border-l-2')
+        .and('have.class', 'border-accent')
+        .and('have.class', 'px-md')
+        .and('have.class', 'py-sm');
+    });
+  });
+
+  it('renders paused inactive and running active hero Vibe Mode layers on desktop only', () => {
+    cy.viewport(1280, 800);
+    cy.mount(<HeroSection isVibeModeActive={false} />);
+
+    cy.get('#vibe-hero-bg')
+      .should('have.attr', 'aria-hidden', 'true')
+      .and('have.class', 'opacity-0')
+      .and('not.have.class', 'vibe-active');
+    cy.get('#vibe-hero-bg circle.vibe-city-light')
+      .should('have.length', 3)
+      .each(($circle) => {
+        expect(Number($circle.attr('cy'))).to.be.lessThan(400);
+      });
+    cy.get('#vibe-hero-bg rect.vibe-city-light').should('not.exist');
+    cy.get('.vibe-city-light')
+      .first()
+      .should(($el) => {
+        expect(getComputedStyle($el[0]).animationPlayState).to.equal('paused');
+      });
+
+    cy.mount(<HeroSection isVibeModeActive />);
+
+    cy.get('#vibe-hero-bg')
+      .should('have.class', 'opacity-100')
+      .and('have.class', 'vibe-active');
+    cy.get('#vibe-hero-bg img').should('have.attr', 'alt', '');
+    cy.get('.vibe-monitor-glow').should('have.length', 2);
+    cy.get('.vibe-scan-bar').should('have.length', 2);
+    cy.get('.vibe-cursor').should('have.length', 2);
+    cy.get('#vibe-rain-canvas').should('exist');
+    cy.get('.vibe-city-light')
+      .first()
+      .should(($el) => {
+        expect(getComputedStyle($el[0]).animationPlayState).to.equal('running');
+      });
+
+    cy.viewport(390, 844);
+    cy.get('#vibe-hero-bg').should('not.be.visible');
+  });
 });

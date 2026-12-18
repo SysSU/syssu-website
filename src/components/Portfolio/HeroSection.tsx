@@ -9,12 +9,14 @@ import {
   type SiteSettings,
 } from '@data/portfolio';
 import { openResumePdfInNewTab } from '@/lib/resume/exportResumePdf';
+import VibeHeroBackground from '@/components/Portfolio/VibeHeroBackground';
 import profileImage from '@public/profileImage.jpg';
 
 interface HeroSectionProps {
   onExportResume?: () => void | Promise<void>;
   portfolioData?: PortfolioData;
   siteSettings?: SiteSettings;
+  isVibeModeActive?: boolean;
 }
 
 const SECONDARY_ACTION_CLASS =
@@ -24,6 +26,7 @@ export default function HeroSection({
   onExportResume,
   portfolioData,
   siteSettings = DEFAULT_SITE_SETTINGS,
+  isVibeModeActive = false,
 }: HeroSectionProps) {
   const [isExporting, setIsExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -57,8 +60,9 @@ export default function HeroSection({
   }
 
   return (
-    <section className="w-full border-b border-outline-variant cosmic-grid-bg">
-      <div className="max-w-[1200px] mx-auto px-page-margin-mobile lg:px-page-margin py-xl lg:py-2xl">
+    <section className="relative overflow-hidden w-full border-b border-outline-variant cosmic-grid-bg">
+      <VibeHeroBackground isActive={isVibeModeActive} />
+      <div className="relative z-10 max-w-[1200px] mx-auto px-page-margin-mobile lg:px-page-margin py-xl lg:py-2xl">
         <div className="flex flex-col md:grid md:grid-cols-12 print:grid print:grid-cols-12 gap-lg lg:gap-xl print:gap-md items-stretch">
           <div
             data-testid="hero-intro"
@@ -71,7 +75,10 @@ export default function HeroSection({
               <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
                 {siteSettings.heroHeadline}
               </h1>
-              <p className="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              <p
+                data-testid="hero-bio"
+                className="font-body text-body-md text-on-surface text-pretty max-w-prose bg-surface-container-lowest/80 backdrop-blur-sm border-l-2 border-accent px-md py-sm print:backdrop-blur-none"
+              >
                 {siteSettings.heroBio}
               </p>
             </div>

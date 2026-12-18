@@ -44,6 +44,193 @@
     40px 40px;
 }
 
+@keyframes vibe-city-blink {
+  0%,
+  20% {
+    opacity: 0.08;
+  }
+  28%,
+  60% {
+    opacity: 0.95;
+  }
+  68%,
+  100% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes vibe-scan-sweep {
+  0% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(155px);
+    opacity: 0;
+  }
+}
+
+@keyframes vibe-cursor-blink {
+  0%,
+  49% {
+    opacity: 0.95;
+  }
+  50%,
+  100% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes vibe-monitor-pulse {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+.vibe-city-light {
+  opacity: 0.1;
+  animation: vibe-city-blink 5.5s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.vibe-scan-bar {
+  animation: vibe-scan-sweep 4.5s linear infinite;
+  animation-play-state: paused;
+}
+
+.vibe-cursor {
+  animation: vibe-cursor-blink 1.05s steps(2, start) infinite;
+  animation-play-state: paused;
+}
+
+.vibe-monitor-glow {
+  animation: vibe-monitor-pulse 3.8s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+#vibe-hero-bg.vibe-active .vibe-city-light,
+#vibe-hero-bg.vibe-active .vibe-scan-bar,
+#vibe-hero-bg.vibe-active .vibe-cursor,
+#vibe-hero-bg.vibe-active .vibe-monitor-glow {
+  animation-play-state: running;
+}
+
+@keyframes vibe-idle-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 24px rgba(6, 8, 16, 0.75),
+      0 0 0 0 rgba(0, 229, 153, 0);
+    border-color: #242c4a;
+  }
+  50% {
+    box-shadow:
+      0 8px 24px rgba(6, 8, 16, 0.75),
+      0 0 10px 0 rgba(0, 229, 153, 0.2);
+    border-color: rgba(0, 229, 153, 0.45);
+  }
+}
+
+@keyframes vibe-idle-dot {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+    background-color: rgba(156, 166, 201, 0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+    background-color: rgba(0, 229, 153, 0.75);
+  }
+}
+
+@keyframes vibe-idle-sparkle {
+  0%,
+  72%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    color: inherit;
+  }
+  84% {
+    transform: scale(1.15) rotate(8deg);
+    color: #00e599;
+  }
+}
+
+#vibe-dock[data-vibe-active='false'] {
+  animation: vibe-idle-glow 3.8s ease-in-out infinite;
+}
+
+#vibe-toggle[aria-pressed='false'] #vibe-dot {
+  animation: vibe-idle-dot 3.8s ease-in-out infinite;
+}
+
+#vibe-toggle[aria-pressed='false'] .material-symbols-outlined {
+  animation: vibe-idle-sparkle 4.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vibe-city-light,
+  .vibe-scan-bar,
+  .vibe-cursor,
+  .vibe-monitor-glow,
+  #vibe-dock[data-vibe-active='false'],
+  #vibe-toggle[aria-pressed='false'] #vibe-dot,
+  #vibe-toggle[aria-pressed='false'] .material-symbols-outlined {
+    animation: none !important;
+  }
+}
+
+#vibe-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 9999px;
+  background: #242c4a;
+  cursor: pointer;
+}
+
+#vibe-volume:focus:not(:focus-visible) {
+  outline: none;
+}
+
+#vibe-volume:focus-visible {
+  outline: 2px solid #00e599;
+  outline-offset: 2px;
+}
+
+#vibe-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #00e599;
+  box-shadow: 0 0 6px rgba(0, 229, 153, 0.5);
+  cursor: pointer;
+}
+
+#vibe-volume::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 9999px;
+  background: #00e599;
+  box-shadow: 0 0 6px rgba(0, 229, 153, 0.5);
+  cursor: pointer;
+}
+
 @media print {
   html,
   body {
