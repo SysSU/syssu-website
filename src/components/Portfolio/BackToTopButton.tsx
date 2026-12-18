@@ -36,7 +36,7 @@ export default function BackToTopButton({
       aria-hidden={!isVisible}
       tabIndex={isVisible ? 0 : -1}
       onClick={onScrollTop}
-      className={`fixed bottom-md right-page-margin-mobile lg:right-page-margin z-40 inline-flex items-center justify-center gap-xs h-9 px-sm bg-surface-container-high text-on-surface border border-outline font-label text-label-sm uppercase rounded-sm transition-opacity duration-state-change ease-state-change hover:bg-primary hover:border-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent print:hidden ${
+      className={`fixed bottom-md md:bottom-[4.75rem] right-page-margin-mobile lg:right-page-margin z-40 inline-flex items-center justify-center gap-xs h-9 px-sm bg-surface-container-high text-on-surface border border-outline font-label text-label-sm uppercase rounded-sm transition-opacity duration-state-change ease-state-change hover:bg-primary hover:border-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent print:hidden ${
         isVisible
           ? 'opacity-100 pointer-events-auto'
           : 'opacity-0 pointer-events-none'
